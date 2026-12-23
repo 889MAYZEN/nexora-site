@@ -1,0 +1,102 @@
+﻿      icon: <Code2 size={21} />,
+      title: isFrench ? "Version" : "Version",
+      value: "0.1.0 Ã¢â‚¬â€ Planned",
+      description: isFrench
+        ? "PremiÃƒÂ¨re version publique ÃƒÂ  venir."
+        : "First public release planned."
+    }
+  ];
+
+  const updates = [
+    {
+      number: "01",
+      title: isFrench ? "DÃƒÂ©veloppement" : "Development",
+      description: isFrench
+        ? "Construction des premiÃƒÂ¨res fonctionnalitÃƒÂ©s."
+        : "Building the first features."
+    },
+    {
+      number: "02",
+      title: isFrench ? "Tests" : "Testing",
+      description: isFrench
+        ? "VÃƒÂ©rifications et amÃƒÂ©liorations avant la sortie."
+        : "Checks and improvements before release."
+    },
+    {
+      number: "03",
+      title: isFrench ? "Lancement" : "Launch",
+      description: isFrench
+        ? "Mise ÃƒÂ  disposition de la premiÃƒÂ¨re version."
+        : "Making the first version available."
+    }
+  ];
+
+  return (
+    <main className="download-page">
+      {/* HERO */}
+
+      <section className="premium-hero">
+        <div className="hero-glow"></div>
+        <div className="hero-grid"></div>
+
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="status-dot"></span>
+            {isFrench ? "CENTRE DE TÃƒâ€°LÃƒâ€°CHARGEMENT" : "DOWNLOAD CENTER"}
+          </div>
+
+          <h1>
+            {isFrench ? (
+              <>
+                PRÃƒÅ T POUR
+                <br />
+                <span className="gradient-text">LA SUITE ?</span>
+              </>
+            ) : (
+              <>
+                READY FOR
+                <br />
+                <span className="gradient-text">WHAT'S NEXT?</span>
+              </>
+            )}
+          </h1>
+
+          <p className="hero-description">
+            {isFrench
+              ? "Retrouve ici les informations officielles concernant le tÃƒÂ©lÃƒÂ©chargement et les futures versions de NEXORA."
+              : "Find official information about downloading NEXORA and its upcoming releases here."}
+          </p>
+
+          <div className="hero-actions">
+            <a href="#release" className="button-primary">
+              {isFrench ? "Ãƒâ€°tat du projet" : "Project Status"}
+              <ArrowRight size={18} />
+            </a>
+
+            <Link to="/features" className="button-secondary">
+              {isFrench ? "FonctionnalitÃƒÂ©s" : "Features"}
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* RELEASE STATUS */}
+
+      <section className="download-section" id="release">
+        <div className="download-panel">
+          <div className="download-panel-top">
+            <div className="feature-icon">
+              <Package size={25} />
+            </div>
+
+            <span className="development-status">
+              <span className="status-dot"></span>
+              {isFrench ? "EN DÃƒâ€°VELOPPEMENT" : "IN DEVELOPMENT"}
+            </span>
+          </div>
+
+          <div className="download-panel-content">
+            <div className="section-tag">
+              <Rocket size={16} />
+              NEXORA SOFTWARE

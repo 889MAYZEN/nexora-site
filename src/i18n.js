@@ -95,6 +95,7 @@ const resources = {
       }
     }
   },
+
   fr: {
     translation: {
       nav: {
