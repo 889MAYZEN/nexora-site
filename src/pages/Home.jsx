@@ -1,21 +1,21 @@
 
 import {
   ArrowRight,
-  ArrowUpRight,
   Download,
   Sparkles,
   Users,
   Gamepad2,
   Trophy,
-  Target,
   ShieldCheck,
   Zap,
   Play,
   Monitor,
+  MessageCircle
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import mascot from "../assets/nexora-chameleon-hero.png";
 
 function Home() {
   const { i18n } = useTranslation();
@@ -23,310 +23,292 @@ function Home() {
 
   const features = [
     {
-      icon: <Users size={23} />,
+      icon: <Gamepad2 size={23} />,
       number: "01",
-      title: isFrench ? "CommunautÃƒÂ©" : "Community",
+      title: isFrench ? "Multi-jeux" : "Multi-gaming",
       description: isFrench
-        ? "Retrouve les joueurs, ÃƒÂ©change et dÃƒÂ©veloppe ton rÃƒÂ©seau gaming."
-        : "Connect with players, share experiences and grow your gaming network."
+        ? "Un univers pensé pour réunir les passionnés de différents jeux."
+        : "One universe bringing together players from different games."
     },
     {
-      icon: <Target size={23} />,
+      icon: <Users size={23} />,
       number: "02",
-      title: isFrench ? "Ãƒâ€°quipes" : "Teams",
+      title: isFrench ? "Communauté" : "Community",
       description: isFrench
-        ? "Imagine un espace pour trouver des coÃƒÂ©quipiers qui te correspondent."
-        : "Find teammates who match your playstyle and ambitions."
-    },
-    {
-      icon: <ShieldCheck size={23} />,
-      number: "03",
-      title: isFrench ? "Guildes" : "Guilds",
-      description: isFrench
-        ? "Rassemble des joueurs autour d'une mÃƒÂªme identitÃƒÂ©."
-        : "Bring players together around a shared identity."
+        ? "Rencontre des joueurs, échange et développe ton réseau."
+        : "Meet players, share experiences and grow your network."
     },
     {
       icon: <Trophy size={23} />,
-      number: "04",
+      number: "03",
       title: isFrench ? "Progression" : "Progression",
       description: isFrench
-        ? "Suis tes objectifs et imagine tes prochaines performances."
-        : "Track your goals and work towards your next achievements."
+        ? "Fixe tes objectifs et suis tes prochaines performances."
+        : "Set your goals and follow your future achievements."
+    },
+    {
+      icon: <ShieldCheck size={23} />,
+      number: "04",
+      title: isFrench ? "Identité" : "Identity",
+      description: isFrench
+        ? "Construis ton identité et trouve ta place dans l'univers NEXORA."
+        : "Build your identity and find your place in the NEXORA universe."
     }
   ];
 
   return (
-    <main>
+    <main className="nexora-home">
+
       {/* HERO */}
 
-      <section className="premium-hero home-hero">
-        <div className="hero-glow"></div>
-        <div className="hero-grid"></div>
+      <section className="nexora-hero-v2">
+        <div className="nexora-hero-background" />
+        <div className="nexora-hero-glow" />
 
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="status-dot"></span>
+        <div className="nexora-hero-content">
+          <div className="nexora-eyebrow">
+            <span className="nexora-status-dot" />
             {isFrench
-              ? "UN NOUVEL UNIVERS GAMING"
-              : "A NEW GAMING UNIVERSE"}
+              ? "NEXORA · UN NOUVEL UNIVERS GAMING"
+              : "NEXORA · A NEW GAMING UNIVERSE"}
           </div>
 
           <h1>
+            NEXORA<span>.</span>
+          </h1>
+
+          <h2>
             {isFrench ? (
               <>
-                TON UNIVERS.
+                JOUEZ.
+                <span> DISCUTEZ.</span>
                 <br />
-                <span className="gradient-text">SANS LIMITES.</span>
+                PARTAGEZ.
               </>
             ) : (
               <>
-                YOUR WORLD.
+                PLAY.
+                <span> CONNECT.</span>
                 <br />
-                <span className="gradient-text">WITHOUT LIMITS.</span>
+                SHARE.
               </>
             )}
-          </h1>
+          </h2>
 
-          <p className="hero-description">
+          <p className="nexora-hero-description">
             {isFrench
-              ? "NEXORA imagine une nouvelle faÃƒÂ§on de vivre le gaming. Un environnement pensÃƒÂ© pour connecter les joueurs, dÃƒÂ©velopper les communautÃƒÂ©s et rÃƒÂ©unir leurs expÃƒÂ©riences."
-              : "NEXORA is shaping a new way to experience gaming. A platform designed to connect players, grow communities and bring gaming experiences together."}
+              ? "Un univers imaginé pour connecter les joueurs, rassembler les communautés et créer de nouvelles expériences gaming."
+              : "A universe designed to connect players, bring communities together and create new gaming experiences."}
           </p>
 
-          <div className="hero-actions">
-            <Link to="/features" className="button-primary">
-              {isFrench ? "Explorer NEXORA" : "Explore NEXORA"}
+          <div className="nexora-hero-buttons">
+            <Link to="/community" className="nexora-button-primary">
+              <Users size={19} />
+              {isFrench ? "Rejoindre la communauté" : "Join the community"}
               <ArrowRight size={18} />
             </Link>
 
-            <Link to="/about" className="button-secondary">
-              {isFrench ? "Notre vision" : "Our vision"}
-              <ArrowUpRight size={17} />
+            <Link to="/features" className="nexora-button-secondary">
+              <Play size={18} />
+              {isFrench ? "Découvrir NEXORA" : "Discover NEXORA"}
             </Link>
           </div>
 
-          <div className="hero-note">
-            <Sparkles size={15} />
+          <div className="nexora-hero-note">
+            <Sparkles size={16} />
             {isFrench
-              ? "IMAGINÃƒâ€° POUR LES JOUEURS. CONSTRUIT POUR L'AVENIR."
+              ? "IMAGINÉ POUR LES JOUEURS. CONSTRUIT POUR L'AVENIR."
               : "DESIGNED FOR GAMERS. BUILT FOR THE FUTURE."}
           </div>
         </div>
 
-        {/* VISUAL PREVIEW */}
-
-        <div className="hero-visual">
-          <div className="visual-orbit orbit-one"></div>
-          <div className="visual-orbit orbit-two"></div>
-
-          <div className="premium-preview">
-            <div className="visual-top">
-              <div className="mini-brand">
-                <div className="mini-logo">N</div>
-                NEXORA
-              </div>
-
-              <span className="live-label">
-                <span className="status-dot"></span>
-                {isFrench ? "APERÃƒâ€¡U CONCEPTUEL" : "CONCEPT PREVIEW"}
+        <div className="nexora-mascot-area">
+          <div className="nexora-mascot-aura" />
+          <img
+            src={mascot}
+            alt="Mascotte caméléon de NEXORA"
+            className="nexora-mascot-image"
+          />
+          <div className="nexora-mascot-label">
+            <span className="nexora-mascot-icon">N</span>
+            <div>
+              <strong>NEXORA</strong>
+              <span>
+                {isFrench ? "Une communauté, une famille." : "One community, one family."}
               </span>
-            </div>
-
-            <div className="preview-welcome">
-              <span className="visual-label">
-                {isFrench ? "BIENVENUE DANS" : "WELCOME TO"}
-              </span>
-
-              <div className="visual-title">
-                NEXORA<span>.</span>
-              </div>
-
-              <p>
-                {isFrench
-                  ? "Ton univers gaming, imaginÃƒÂ© autrement."
-                  : "Your gaming universe, reimagined."}
-              </p>
-            </div>
-
-            <div className="preview-divider"></div>
-
-            <div className="preview-bottom">
-              <div>
-                <Users size={19} />
-                <span>{isFrench ? "CommunautÃƒÂ©" : "Community"}</span>
-              </div>
-
-              <div>
-                <Gamepad2 size={19} />
-                <span>Gaming</span>
-              </div>
-
-              <div>
-                <Trophy size={19} />
-                <span>{isFrench ? "Progression" : "Progress"}</span>
-              </div>
             </div>
           </div>
         </div>
 
-        <a href="#intro" className="scroll-indicator">
-          <span>{isFrench ? "DÃƒâ€°COUVRIR" : "DISCOVER"}</span>
-          <span className="scroll-line"></span>
-        </a>
+        <div className="nexora-hero-stats">
+          <div>
+            <Gamepad2 />
+            <span>
+              <strong>{isFrench ? "Multi-jeux" : "Multi-gaming"}</strong>
+              <small>Roblox · Valorant · Minecraft</small>
+            </span>
+          </div>
+
+          <div>
+            <Zap />
+            <span>
+              <strong>{isFrench ? "Un univers connecté" : "Connected universe"}</strong>
+              <small>{isFrench ? "Pensé pour les joueurs" : "Made for players"}</small>
+            </span>
+          </div>
+
+          <div>
+            <Users />
+            <span>
+              <strong>{isFrench ? "Communauté" : "Community"}</strong>
+              <small>{isFrench ? "En construction" : "Growing together"}</small>
+            </span>
+          </div>
+        </div>
       </section>
 
       {/* INTRODUCTION */}
 
-      <section className="home-intro" id="intro">
-        <div className="section-tag">
+      <section className="nexora-intro-v2">
+        <div className="nexora-section-label">
           <Sparkles size={16} />
-          {isFrench ? "BIEN PLUS QU'UN LOGICIEL" : "MORE THAN SOFTWARE"}
+          {isFrench ? "BIENVENUE DANS NOTRE UNIVERS" : "WELCOME TO OUR UNIVERSE"}
         </div>
 
         <h2>
           {isFrench
-            ? "Le gaming mÃƒÂ©rite un nouvel espace."
-            : "Gaming deserves a new space."}
+            ? <>Bien plus qu'un jeu.<br /><span>Un univers à partager.</span></>
+            : <>More than a game.<br /><span>A universe to share.</span></>}
         </h2>
 
         <p>
           {isFrench
-            ? "Entre les communautÃƒÂ©s, les ÃƒÂ©quipes, les discussions et la progression, NEXORA a pour ambition de rÃƒÂ©unir les diffÃƒÂ©rentes facettes du gaming dans une expÃƒÂ©rience cohÃƒÂ©rente."
-            : "From communities and teams to conversations and progression, NEXORA aims to bring different parts of gaming together in one coherent experience."}
+            ? "NEXORA a pour ambition de réunir les joueurs autour d'un même espace. Discussions, équipes, communautés et nouvelles expériences : tout commence ici."
+            : "NEXORA aims to bring players together in one place. Conversations, teams, communities and new experiences: it all starts here."}
         </p>
-
-        <div className="intro-decoration">
-          <div className="intro-symbol">N.</div>
-        </div>
       </section>
 
       {/* FEATURES */}
 
-      <section className="home-features" id="features">
-        <div className="features-heading">
-          <div className="section-tag">
+      <section className="nexora-features-v2">
+        <div className="nexora-section-heading">
+          <div className="nexora-section-label">
             <Zap size={16} />
             {isFrench ? "L'UNIVERS NEXORA" : "THE NEXORA UNIVERSE"}
           </div>
 
           <h2>
-            {isFrench
-              ? "Tout commence ici."
-              : "Everything starts here."}
+            {isFrench ? "Tout un univers à découvrir." : "A whole universe to discover."}
           </h2>
 
           <p>
             {isFrench
-              ? "Les grandes idÃƒÂ©es qui guident la crÃƒÂ©ation de NEXORA."
-              : "The main ideas behind the creation of NEXORA."}
+              ? "Les grandes idées qui guident la création du projet."
+              : "The ideas behind the creation of this project."}
           </p>
         </div>
 
-        <div className="feature-grid">
+        <div className="nexora-feature-grid">
           {features.map((feature) => (
-            <div className="feature-card" key={feature.number}>
-              <div className="feature-card-top">
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
-
+            <article className="nexora-feature-card" key={feature.number}>
+              <div className="nexora-feature-top">
+                <div className="nexora-feature-icon">{feature.icon}</div>
                 <span>{feature.number}</span>
               </div>
 
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
-
-              <div className="feature-card-line"></div>
-            </div>
+              <div className="nexora-feature-line" />
+            </article>
           ))}
         </div>
 
-        <div className="features-more">
-          <Link to="/features" className="button-secondary">
-            {isFrench
-              ? "Toutes les fonctionnalitÃƒÂ©s"
-              : "Explore all features"}
-            <ArrowRight size={17} />
+        <div className="nexora-section-action">
+          <Link to="/features" className="nexora-button-secondary">
+            {isFrench ? "Toutes les fonctionnalités" : "Explore all features"}
+            <ArrowRight size={18} />
           </Link>
         </div>
       </section>
 
-      {/* PRESENTATION */}
+      {/* PROJECT PRESENTATION */}
 
-      <section className="home-demo">
-        <div className="demo-content">
-          <div className="section-tag">
+      <section className="nexora-project-v2">
+        <div className="nexora-project-content">
+          <div className="nexora-section-label">
             <Monitor size={16} />
-            {isFrench ? "DÃƒâ€°COUVRE LE PROJET" : "DISCOVER THE PROJECT"}
+            {isFrench ? "LE PROJET" : "THE PROJECT"}
           </div>
 
           <h2>
             {isFrench
-              ? "Une nouvelle expÃƒÂ©rience prend forme."
+              ? "Une nouvelle expérience prend forme."
               : "A new experience is taking shape."}
           </h2>
 
           <p>
             {isFrench
-              ? "NEXORA est en dÃƒÂ©veloppement. La prÃƒÂ©sentation vidÃƒÂ©o te permettra bientÃƒÂ´t de dÃƒÂ©couvrir son univers et son fonctionnement."
-              : "NEXORA is in development. A presentation video will soon let you discover its universe and how it works."}
+              ? "NEXORA est actuellement en développement. Découvre notre vision, suis les avancées du projet et prépare-toi pour la suite."
+              : "NEXORA is currently in development. Discover our vision, follow the project's progress and get ready for what's next."}
           </p>
 
-          <div className="demo-screen">
-            <div className="demo-screen-content">
-              <div className="mini-logo">N</div>
-
-              <span>
-                {isFrench
-                  ? "PRÃƒâ€°SENTATION BIENTÃƒâ€T DISPONIBLE"
-                  : "PRESENTATION COMING SOON"}
-              </span>
-
-              <div className="demo-play">
-                <Play size={24} />
-              </div>
-
-              <span className="demo-caption">
-                NEXORA Ã¢â‚¬â€ SOFTWARE PREVIEW
-              </span>
-            </div>
-          </div>
-
-          <Link to="/demo" className="button-secondary">
-            {isFrench ? "En savoir plus" : "Learn more"}
-            <ArrowRight size={17} />
+          <Link to="/demo" className="nexora-button-primary">
+            <Play size={18} />
+            {isFrench ? "Voir la présentation" : "View presentation"}
+            <ArrowRight size={18} />
           </Link>
+        </div>
+
+        <div className="nexora-project-card">
+          <div className="nexora-project-logo">N</div>
+          <span className="nexora-project-overline">NEXORA PROJECT</span>
+          <h3>{isFrench ? "L'aventure commence." : "The adventure begins."}</h3>
+          <p>
+            {isFrench
+              ? "Un projet ambitieux, construit étape par étape."
+              : "An ambitious project, built one step at a time."}
+          </p>
+          <div className="nexora-project-status">
+            <span />
+            {isFrench ? "EN DÉVELOPPEMENT" : "IN DEVELOPMENT"}
+          </div>
         </div>
       </section>
 
       {/* FINAL CTA */}
 
-      <section className="home-download">
-        <div className="download-glow"></div>
-
-        <div className="section-tag">
+      <section className="nexora-final-v2">
+        <div className="nexora-section-label">
           <Sparkles size={16} />
-          {isFrench ? "LE DÃƒâ€°BUT D'UNE AVENTURE" : "THE BEGINNING OF SOMETHING NEW"}
+          {isFrench ? "LE DÉBUT D'UNE AVENTURE" : "THE BEGINNING OF AN ADVENTURE"}
         </div>
 
         <h2>
           {isFrench
-            ? "L'avenir de ton gaming se prÃƒÂ©pare."
-            : "The future of your gaming experience starts here."}
+            ? <>Prêt à découvrir<br /><span>l'univers NEXORA ?</span></>
+            : <>Ready to discover<br /><span>the NEXORA universe?</span></>}
         </h2>
 
         <p>
           {isFrench
-            ? "Suis le dÃƒÂ©veloppement de NEXORA et dÃƒÂ©couvre les prochaines ÃƒÂ©tapes du projet."
-            : "Follow NEXORA's development and discover what's coming next."}
+            ? "Suis le développement du projet et découvre les prochaines étapes."
+            : "Follow the project's development and discover what's coming next."}
         </p>
 
-        <Link to="/download" className="button-primary">
-          {isFrench ? "DÃƒÂ©couvrir le tÃƒÂ©lÃƒÂ©chargement" : "Discover the download"}
-          <Download size={18} />
-        </Link>
+        <div className="nexora-final-buttons">
+          <Link to="/community" className="nexora-button-primary">
+            <MessageCircle size={18} />
+            {isFrench ? "Découvrir la communauté" : "Discover the community"}
+            <ArrowRight size={18} />
+          </Link>
+
+          <Link to="/download" className="nexora-button-secondary">
+            <Download size={18} />
+            {isFrench ? "Téléchargement" : "Download"}
+          </Link>
+        </div>
       </section>
+
     </main>
   );
 }
