@@ -2,7 +2,7 @@
 import {
   Users,
   Target,
-  Shield,
+  ShieldCheck,
   Trophy,
   MessageCircle,
   Gamepad2,
@@ -11,8 +11,10 @@ import {
   Medal,
   UserRound,
   BarChart3,
+  Sparkles,
   ArrowRight,
-  Sparkles
+  Compass,
+  Zap
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -24,109 +26,124 @@ function Features() {
 
   const categories = [
     {
-      name: isFrench ? "IDENTITÉ & COMMUNAUTÉ" : "IDENTITY & COMMUNITY",
+      number: "01",
+      title: isFrench ? "Communauté & identité" : "Community & Identity",
       description: isFrench
-        ? "Construis ton identité et développe tes relations avec les autres joueurs."
-        : "Build your identity and connect with other players.",
+        ? "Un espace pour représenter ton identité et rencontrer d'autres joueurs."
+        : "A space to represent yourself and connect with other players.",
       features: [
         {
-          icon: <UserRound size={26} />,
-          title: isFrench ? "Profils personnalisés" : "Personal Profiles",
+          icon: <UserRound size={22} />,
+          title: isFrench ? "Profils joueurs" : "Player Profiles",
           description: isFrench
-            ? "Crée ton identité gaming, personnalise ton profil et partage tes informations avec la communauté."
-            : "Build your gaming identity, customize your profile and share your information with the community."
+            ? "Un profil pour présenter ton identité et tes jeux."
+            : "A profile to showcase your identity and games."
         },
         {
-          icon: <Users size={26} />,
-          title: isFrench ? "Communauté" : "Community",
+          icon: <Users size={22} />,
+          title: isFrench ? "Communautés" : "Communities",
           description: isFrench
-            ? "Connecte-toi avec d'autres joueurs et développe de nouvelles relations autour de tes jeux préférés."
-            : "Connect with other players and build new relationships around your favorite games."
+            ? "Des espaces pour rassembler les joueurs."
+            : "Dedicated spaces to bring players together."
         },
         {
-          icon: <MessageCircle size={26} />,
+          icon: <MessageCircle size={22} />,
           title: isFrench ? "Messagerie" : "Messaging",
           description: isFrench
-            ? "Échange en privé ou dans des groupes pour rester connecté avec tes amis et tes équipes."
-            : "Chat privately or in groups to stay connected with friends and teammates."
+            ? "Des échanges et des discussions entre joueurs."
+            : "Conversations and discussions between players."
         },
         {
-          icon: <Activity size={26} />,
-          title: isFrench ? "Fil d'activité" : "Activity Feed",
+          icon: <Activity size={22} />,
+          title: isFrench ? "Activité" : "Activity",
           description: isFrench
-            ? "Découvre les actualités de la communauté et partage tes activités avec les autres joueurs."
-            : "Discover community updates and share your activities with other players."
+            ? "Un espace pour découvrir les actualités de la communauté."
+            : "A place to discover community activity."
         },
         {
-          icon: <Mic size={26} />,
-          title: isFrench ? "Salons vocaux" : "Voice Channels",
+          icon: <Mic size={22} />,
+          title: isFrench ? "Espaces vocaux" : "Voice Spaces",
           description: isFrench
-            ? "Retrouve tes amis et tes coéquipiers dans des espaces vocaux pour échanger et jouer ensemble."
-            : "Meet your friends and teammates in voice spaces to chat and play together."
+            ? "Des espaces pour échanger et jouer ensemble."
+            : "Spaces to talk and play together."
         }
       ]
     },
     {
-      name: isFrench ? "GAMING & ÉQUIPES" : "GAMING & TEAMS",
+      number: "02",
+      title: isFrench ? "Gaming & équipes" : "Gaming & Teams",
       description: isFrench
-        ? "Trouve des coéquipiers, suis ton activité et partage tes expériences."
-        : "Find teammates, track your activity and share your experiences.",
+        ? "Des outils imaginés pour faciliter les rencontres et les sessions de jeu."
+        : "Ideas designed to make finding players and gaming together easier.",
       features: [
         {
-          icon: <Gamepad2 size={26} />,
-          title: isFrench ? "Statistiques gaming" : "Gaming Statistics",
+          icon: <Gamepad2 size={22} />,
+          title: isFrench ? "Jeux favoris" : "Favorite Games",
           description: isFrench
-            ? "Retrouve tes statistiques et visualise ton activité gaming pour mieux suivre ton évolution."
-            : "Explore your statistics and gaming activity to better understand your progress."
+            ? "Mets en avant les jeux auxquels tu joues."
+            : "Showcase the games you enjoy playing."
         },
         {
-          icon: <Target size={26} />,
-          title: isFrench ? "Trouver une équipe" : "Find Your Team",
+          icon: <Target size={22} />,
+          title: isFrench ? "Recherche d'équipe" : "Team Finder",
           description: isFrench
-            ? "Trouve des joueurs compatibles avec ton style de jeu, tes objectifs et tes disponibilités."
-            : "Find players who match your playstyle, goals and availability."
+            ? "Trouve des joueurs selon tes envies et tes objectifs."
+            : "Find players based on your interests and goals."
         },
         {
-          icon: <Shield size={26} />,
+          icon: <ShieldCheck size={22} />,
           title: isFrench ? "Guildes" : "Guilds",
           description: isFrench
-            ? "Crée ou rejoins une guilde, progresse avec tes membres et débloque des améliorations collectives."
-            : "Create or join a guild, progress with your members and unlock shared upgrades."
+            ? "Crée ou rejoins des groupes de joueurs."
+            : "Create or join groups of players."
+        },
+        {
+          icon: <Compass size={22} />,
+          title: isFrench ? "Découverte" : "Discovery",
+          description: isFrench
+            ? "Explore de nouveaux joueurs et univers gaming."
+            : "Explore new players and gaming communities."
         }
       ]
     },
     {
-      name: isFrench ? "PROGRESSION & COMPÉTITION" : "PROGRESSION & COMPETITION",
+      number: "03",
+      title: isFrench ? "Progression & compétition" : "Progression & Competition",
       description: isFrench
-        ? "Valorise tes accomplissements et suis tes performances."
-        : "Showcase your achievements and track your performance.",
+        ? "Une vision tournée vers les objectifs, les performances et les accomplissements."
+        : "A vision focused on goals, performance and achievements.",
       features: [
         {
-          icon: <Trophy size={26} />,
+          icon: <BarChart3 size={22} />,
+          title: isFrench ? "Statistiques" : "Statistics",
+          description: isFrench
+            ? "Des données pour suivre ton activité gaming."
+            : "Insights to follow your gaming activity."
+        },
+        {
+          icon: <Trophy size={22} />,
           title: isFrench ? "Classements" : "Leaderboards",
           description: isFrench
-            ? "Compare les performances des joueurs et des guildes grâce à différents classements."
-            : "Compare player and guild performances through different leaderboards."
+            ? "Des classements pour comparer les progressions."
+            : "Leaderboards to compare progress."
         },
         {
-          icon: <Medal size={26} />,
-          title: isFrench ? "Succès et récompenses" : "Achievements",
+          icon: <Medal size={22} />,
+          title: isFrench ? "Succès" : "Achievements",
           description: isFrench
-            ? "Débloque des succès et mets en valeur tes accomplissements au sein de NEXORA."
-            : "Unlock achievements and showcase your accomplishments across NEXORA."
+            ? "Des récompenses pour valoriser tes accomplissements."
+            : "Achievements to celebrate your milestones."
         },
         {
-          icon: <BarChart3 size={26} />,
-          title: isFrench ? "Progression" : "Progression",
+          icon: <Zap size={22} />,
+          title: isFrench ? "Objectifs" : "Goals",
           description: isFrench
-            ? "Gagne de l'expérience grâce à tes activités et suis ton évolution au fil du temps."
-            : "Earn experience through activities and track your development over time."
+            ? "Définis tes objectifs et suis ton évolution."
+            : "Set your goals and follow your progress."
         }
       ]
     }
   ];
-
-  let featureNumber = 0;
 
   return (
     <main className="feature-page">
@@ -137,73 +154,97 @@ function Features() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            NEXORA EXPERIENCE
+            {isFrench ? "L'UNIVERS NEXORA" : "THE NEXORA UNIVERSE"}
           </div>
 
           <h1>
-            {isFrench
-              ? "TON UNIVERS GAMING. CONNECTÉ."
-              : "YOUR GAMING WORLD. CONNECTED."}
+            {isFrench ? (
+              <>
+                PENSÉ POUR
+                <br />
+                <span className="gradient-text">LES JOUEURS.</span>
+              </>
+            ) : (
+              <>
+                BUILT AROUND
+                <br />
+                <span className="gradient-text">THE PLAYERS.</span>
+              </>
+            )}
           </h1>
 
           <p className="hero-description">
             {isFrench
-              ? "Une plateforme pensée pour réunir joueurs, équipes et communautés dans une expérience gaming complète."
-              : "A platform designed to bring players, teams and communities together in one complete gaming experience."}
+              ? "Découvre les différentes fonctionnalités imaginées pour faire de NEXORA un espace gaming connecté."
+              : "Explore the ideas and features envisioned to make NEXORA a connected gaming space."}
           </p>
+
+          <div className="hero-actions">
+            <a href="#feature-list" className="button-primary">
+              {isFrench ? "Explorer les fonctionnalités" : "Explore Features"}
+              <ArrowRight size={18} />
+            </a>
+
+            <Link to="/about" className="button-secondary">
+              {isFrench ? "Notre vision" : "Our Vision"}
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="home-features">
-        <div className="features-heading">
-          <div className="section-tag">
-            <Sparkles size={16} />
-            {isFrench ? "L'EXPÉRIENCE NEXORA" : "THE NEXORA EXPERIENCE"}
-          </div>
-
-          <h2>
-            {isFrench
-              ? "Tout ton univers, au même endroit."
-              : "Your entire world, in one place."}
-          </h2>
-
-          <p>
-            {isFrench
-              ? "Découvre les différents outils qui composent NEXORA et améliorent ton expérience gaming."
-              : "Explore the tools that make up NEXORA and enhance your gaming experience."}
-          </p>
+      <section className="home-intro" id="feature-list">
+        <div className="section-tag">
+          <Sparkles size={16} />
+          {isFrench ? "CE QUI NOUS ANIME" : "WHAT DRIVES US"}
         </div>
 
+        <h2>
+          {isFrench
+            ? "Un projet. Plusieurs possibilités."
+            : "One project. Endless possibilities."}
+        </h2>
+
+        <p>
+          {isFrench
+            ? "NEXORA est actuellement en développement. Ces fonctionnalités représentent les grandes orientations du projet et pourront évoluer au fil de sa création."
+            : "NEXORA is currently in development. These features represent the main directions of the project and may evolve as development progresses."}
+        </p>
+      </section>
+
+      <section className="features-categories">
         {categories.map((category) => (
-          <div className="feature-category" key={category.name}>
+          <div className="feature-category" key={category.number}>
             <div className="category-heading">
-              <span>{category.name}</span>
-              <p>{category.description}</p>
+              <div className="category-number">
+                {category.number}
+              </div>
+
+              <div>
+                <h2>{category.title}</h2>
+                <p>{category.description}</p>
+              </div>
             </div>
 
             <div className="feature-grid">
-              {category.features.map((feature) => {
-                featureNumber++;
-
-                return (
-                  <div className="feature-card" key={feature.title}>
-                    <div className="feature-card-top">
-                      <div className="feature-icon">
-                        {feature.icon}
-                      </div>
-
-                      <span>
-                        {String(featureNumber).padStart(2, "0")}
-                      </span>
+              {category.features.map((feature, index) => (
+                <article className="feature-card" key={feature.title}>
+                  <div className="feature-card-top">
+                    <div className="feature-icon">
+                      {feature.icon}
                     </div>
 
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-
-                    <div className="feature-card-line"></div>
+                    <span>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                );
-              })}
+
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+
+                  <div className="feature-card-line"></div>
+                </article>
+              ))}
             </div>
           </div>
         ))}
@@ -214,23 +255,23 @@ function Features() {
 
         <div className="section-tag">
           <Sparkles size={16} />
-          {isFrench ? "DÉCOUVRIR NEXORA" : "DISCOVER NEXORA"}
+          {isFrench ? "LA SUITE DU PROJET" : "WHAT'S NEXT"}
         </div>
 
         <h2>
           {isFrench
-            ? "Découvre NEXORA en action."
-            : "See NEXORA in action."}
+            ? "Découvre ce qui se prépare."
+            : "Discover what's coming."}
         </h2>
 
         <p>
           {isFrench
-            ? "Explore notre démonstration pour découvrir l'interface et l'expérience du logiciel."
-            : "Explore our demonstration to discover the software interface and experience."}
+            ? "Suis l'évolution de NEXORA et découvre les prochaines étapes de son développement."
+            : "Follow NEXORA's journey and discover the next stages of development."}
         </p>
 
         <Link to="/demo" className="button-primary">
-          {isFrench ? "Voir la démonstration" : "View the demo"}
+          {isFrench ? "Voir la démonstration" : "View the Demo"}
           <ArrowRight size={18} />
         </Link>
       </section>

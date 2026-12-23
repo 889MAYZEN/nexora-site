@@ -1,76 +1,88 @@
 
 import {
-  Download as DownloadIcon,
+  Download,
   Monitor,
   ShieldCheck,
-  Clock,
   HardDrive,
   Cpu,
   Code2,
   Sparkles,
-  CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  Clock,
+  Package,
+  Rocket
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-function Download() {
+function DownloadPage() {
   const { i18n } = useTranslation();
   const isFrench = i18n.resolvedLanguage === "fr";
 
   const requirements = [
     {
-      icon: <Monitor size={23} />,
-      title: isFrench ? "Plateforme" : "Platform",
+      icon: <Monitor size={21} />,
+      title: isFrench ? "SystÃ¨me" : "Operating System",
+      value: "Windows",
       description: isFrench
-        ? "Une version pour ordinateur est prévue."
-        : "A desktop version is planned."
+        ? "Configuration dÃ©finitive Ã  confirmer."
+        : "Final requirements to be confirmed."
     },
     {
-      icon: <Cpu size={23} />,
-      title: isFrench ? "Configuration" : "Requirements",
+      icon: <Cpu size={21} />,
+      title: isFrench ? "Processeur" : "Processor",
+      value: isFrench ? "Ã€ confirmer" : "To be confirmed",
       description: isFrench
-        ? "Configuration minimale à confirmer."
-        : "Minimum system requirements to be confirmed."
+        ? "Les besoins seront prÃ©cisÃ©s avant la sortie."
+        : "Requirements will be announced before release."
     },
     {
-      icon: <HardDrive size={23} />,
-      title: isFrench ? "Installation" : "Installation",
+      icon: <HardDrive size={21} />,
+      title: isFrench ? "Stockage" : "Storage",
+      value: isFrench ? "Ã€ confirmer" : "To be confirmed",
       description: isFrench
-        ? "Un guide d'installation sera disponible."
-        : "An installation guide will be available."
+        ? "La taille de l'installation sera communiquÃ©e plus tard."
+        : "Installation size will be announced later."
     },
     {
-      icon: <ShieldCheck size={23} />,
-      title: isFrench ? "Sécurité" : "Security",
+      icon: <Code2 size={21} />,
+      title: isFrench ? "Version" : "Version",
+      value: "0.1.0 â€” Planned",
       description: isFrench
-        ? "Le fichier officiel sera hébergé ou référencé depuis ce site."
-        : "The official file will be hosted or linked from this website."
+        ? "PremiÃ¨re version publique Ã  venir."
+        : "First public release planned."
     }
   ];
 
   const updates = [
     {
-      version: "—",
-      title: isFrench ? "Première version" : "First release",
+      number: "01",
+      title: isFrench ? "DÃ©veloppement" : "Development",
       description: isFrench
-        ? "Les premières fonctionnalités de NEXORA seront présentées ici."
-        : "The first NEXORA features will be presented here.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "Construction des premiÃ¨res fonctionnalitÃ©s."
+        : "Building the first features."
     },
     {
-      version: "—",
-      title: isFrench ? "Améliorations" : "Improvements",
+      number: "02",
+      title: isFrench ? "Tests" : "Testing",
       description: isFrench
-        ? "Les améliorations et corrections seront détaillées ici."
-        : "Improvements and fixes will be detailed here.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "VÃ©rifications et amÃ©liorations avant la sortie."
+        : "Checks and improvements before release."
+    },
+    {
+      number: "03",
+      title: isFrench ? "Lancement" : "Launch",
+      description: isFrench
+        ? "Mise Ã  disposition de la premiÃ¨re version."
+        : "Making the first version available."
     }
   ];
 
   return (
-    <main className="feature-page">
+    <main className="download-page">
+      {/* HERO */}
+
       <section className="premium-hero">
         <div className="hero-glow"></div>
         <div className="hero-grid"></div>
@@ -78,57 +90,95 @@ function Download() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            NEXORA SOFTWARE
+            {isFrench ? "CENTRE DE TÃ‰LÃ‰CHARGEMENT" : "DOWNLOAD CENTER"}
           </div>
 
           <h1>
-            {isFrench ? "TÉLÉCHARGE NEXORA." : "GET NEXORA."}
+            {isFrench ? (
+              <>
+                PRÃŠT POUR
+                <br />
+                <span className="gradient-text">LA SUITE ?</span>
+              </>
+            ) : (
+              <>
+                READY FOR
+                <br />
+                <span className="gradient-text">WHAT'S NEXT?</span>
+              </>
+            )}
           </h1>
 
           <p className="hero-description">
             {isFrench
-              ? "Prépare-toi à découvrir une nouvelle façon de vivre ton univers gaming. Toutes les informations de téléchargement seront réunies ici."
-              : "Get ready to discover a new way to experience your gaming world. Everything you need to download NEXORA will be right here."}
+              ? "Retrouve ici les informations officielles concernant le tÃ©lÃ©chargement et les futures versions de NEXORA."
+              : "Find official information about downloading NEXORA and its upcoming releases here."}
           </p>
+
+          <div className="hero-actions">
+            <a href="#release" className="button-primary">
+              {isFrench ? "Ã‰tat du projet" : "Project Status"}
+              <ArrowRight size={18} />
+            </a>
+
+            <Link to="/features" className="button-secondary">
+              {isFrench ? "FonctionnalitÃ©s" : "Features"}
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="home-download">
-        <div className="download-glow"></div>
+      {/* RELEASE STATUS */}
 
-        <div className="section-tag">
-          <Sparkles size={16} />
-          {isFrench ? "TÉLÉCHARGEMENT OFFICIEL" : "OFFICIAL DOWNLOAD"}
-        </div>
+      <section className="download-section" id="release">
+        <div className="download-panel">
+          <div className="download-panel-top">
+            <div className="feature-icon">
+              <Package size={25} />
+            </div>
 
-        <div className="download-status">
-          <span className="status-dot"></span>
-          {isFrench ? "EN DÉVELOPPEMENT" : "IN DEVELOPMENT"}
-        </div>
+            <span className="development-status">
+              <span className="status-dot"></span>
+              {isFrench ? "EN DÃ‰VELOPPEMENT" : "IN DEVELOPMENT"}
+            </span>
+          </div>
 
-        <h2>
-          {isFrench ? "NEXORA arrive bientôt." : "NEXORA is coming soon."}
-        </h2>
+          <div className="download-panel-content">
+            <div className="section-tag">
+              <Rocket size={16} />
+              NEXORA SOFTWARE
+            </div>
 
-        <p>
-          {isFrench
-            ? "Le logiciel est actuellement en développement. Le téléchargement officiel sera disponible ici dès que la première version sera prête."
-            : "The software is currently in development. The official download will be available here as soon as the first version is ready."}
-        </p>
+            <h2>
+              {isFrench
+                ? "Le tÃ©lÃ©chargement arrive bientÃ´t."
+                : "Downloads are coming soon."}
+            </h2>
 
-        <button className="download-main-button" disabled>
-          <DownloadIcon size={19} />
-          {isFrench ? "Bientôt disponible" : "Coming soon"}
-        </button>
+            <p>
+              {isFrench
+                ? "Le logiciel n'est pas encore disponible. Nous prÃ©parons actuellement les prochaines Ã©tapes de son dÃ©veloppement."
+                : "The software is not available yet. We are currently preparing the next stages of development."}
+            </p>
 
-        <div className="download-version">
-          <span>{isFrench ? "Version actuelle" : "Current version"}</span>
-          <strong>—</strong>
-          <span>{isFrench ? "Pas encore publiée" : "Not released yet"}</span>
+            <button className="button-primary download-disabled" disabled>
+              <Download size={18} />
+              {isFrench ? "BientÃ´t disponible" : "Coming Soon"}
+            </button>
+
+            <span className="download-version">
+              {isFrench
+                ? "Aucune version publique disponible pour le moment."
+                : "No public version available yet."}
+            </span>
+          </div>
         </div>
       </section>
 
-      <section className="home-features download-requirements">
+      {/* REQUIREMENTS */}
+
+      <section className="download-requirements">
         <div className="features-heading">
           <div className="section-tag">
             <Monitor size={16} />
@@ -136,89 +186,123 @@ function Download() {
           </div>
 
           <h2>
-            {isFrench ? "Tout savoir avant l'installation." : "Everything before installation."}
+            {isFrench
+              ? "PrÃ©pare ton environnement."
+              : "Prepare your setup."}
           </h2>
 
           <p>
             {isFrench
-              ? "Retrouve ici les informations essentielles pour préparer l'arrivée de NEXORA."
-              : "Find all the essential information to prepare for NEXORA."}
+              ? "Les informations dÃ©finitives seront communiquÃ©es avant la sortie."
+              : "Final technical information will be shared before release."}
           </p>
         </div>
 
         <div className="feature-grid">
-          {requirements.map((item) => (
-            <div className="feature-card" key={item.title}>
-              <div className="feature-icon">{item.icon}</div>
+          {requirements.map((item, index) => (
+            <article className="feature-card" key={item.title}>
+              <div className="feature-card-top">
+                <div className="feature-icon">{item.icon}</div>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+              </div>
+
               <h3>{item.title}</h3>
+              <p className="requirement-value">{item.value}</p>
               <p>{item.description}</p>
+
               <div className="feature-card-line"></div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="home-features">
+      {/* ROADMAP */}
+
+      <section className="download-updates">
         <div className="features-heading">
           <div className="section-tag">
-            <Code2 size={16} />
-            {isFrench ? "SUIVI DU LOGICIEL" : "SOFTWARE UPDATES"}
+            <Clock size={16} />
+            {isFrench ? "LES PROCHAINES Ã‰TAPES" : "WHAT'S COMING NEXT"}
           </div>
 
           <h2>
-            {isFrench ? "Les nouveautés NEXORA." : "What's new in NEXORA."}
+            {isFrench
+              ? "Le chemin vers le lancement."
+              : "The road to launch."}
           </h2>
 
           <p>
             {isFrench
-              ? "Les versions, nouvelles fonctionnalités et corrections seront annoncées dans cette section."
-              : "Versions, new features and fixes will be announced in this section."}
+              ? "Les grandes Ã©tapes prÃ©vues pour prÃ©parer la premiÃ¨re version."
+              : "The main stages planned for the first release."}
           </p>
         </div>
 
-        <div className="update-list">
-          {updates.map((update, index) => (
-            <div className="update-card" key={index}>
-              <div className="update-icon">
-                <CheckCircle2 size={21} />
+        <div className="roadmap-list">
+          {updates.map((item, index) => (
+            <div className="roadmap-item" key={item.number}>
+              <div className="roadmap-number">{item.number}</div>
+
+              <div className="roadmap-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
 
-              <div className="update-content">
-                <div className="update-meta">
-                  <span>{update.version}</span>
-                  <span>{update.status}</span>
-                </div>
-
-                <h3>{update.title}</h3>
-                <p>{update.description}</p>
-              </div>
+              <span className="roadmap-status">
+                {index === 0
+                  ? isFrench ? "EN COURS" : "IN PROGRESS"
+                  : isFrench ? "Ã€ VENIR" : "UPCOMING"}
+              </span>
             </div>
           ))}
         </div>
       </section>
+
+      {/* SECURITY */}
+
+      <section className="home-intro">
+        <div className="section-tag">
+          <ShieldCheck size={16} />
+          {isFrench ? "TÃ‰LÃ‰CHARGEMENT OFFICIEL" : "OFFICIAL DOWNLOAD"}
+        </div>
+
+        <h2>
+          {isFrench
+            ? "La sÃ©curitÃ© avant tout."
+            : "Security comes first."}
+        </h2>
+
+        <p>
+          {isFrench
+            ? "Lorsque NEXORA sera disponible, les fichiers seront proposÃ©s depuis une source officielle afin de limiter les risques liÃ©s aux tÃ©lÃ©chargements non vÃ©rifiÃ©s."
+            : "When NEXORA becomes available, files will be provided through an official source to reduce the risks associated with unverified downloads."}
+        </p>
+      </section>
+
+      {/* CTA */}
 
       <section className="home-download">
         <div className="download-glow"></div>
 
         <div className="section-tag">
           <Sparkles size={16} />
-          {isFrench ? "EN ATTENDANT" : "IN THE MEANTIME"}
+          {isFrench ? "EN SAVOIR PLUS" : "LEARN MORE"}
         </div>
 
         <h2>
           {isFrench
-            ? "Découvre ce que NEXORA prépare."
-            : "Discover what NEXORA is building."}
+            ? "DÃ©couvre l'univers NEXORA."
+            : "Explore the world of NEXORA."}
         </h2>
 
         <p>
           {isFrench
-            ? "Explore les fonctionnalités imaginées pour rassembler les joueurs."
-            : "Explore the features designed to bring gamers together."}
+            ? "DÃ©couvre les idÃ©es et les fonctionnalitÃ©s qui donnent vie au projet."
+            : "Explore the ideas and features behind the project."}
         </p>
 
-        <Link to="/features" className="button-primary">
-          {isFrench ? "Découvrir les fonctionnalités" : "Explore features"}
+        <Link to="/about" className="button-primary">
+          {isFrench ? "Ã€ propos de NEXORA" : "About NEXORA"}
           <ArrowRight size={18} />
         </Link>
       </section>
@@ -226,4 +310,4 @@ function Download() {
   );
 }
 
-export default Download;
+export default DownloadPage;

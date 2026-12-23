@@ -7,7 +7,7 @@ import {
   Zap,
   ArrowRight,
   Eye,
-  Gamepad2
+  Gamepad2,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -19,30 +19,30 @@ function Demo() {
 
   const highlights = [
     {
-      icon: <Monitor size={25} />,
-      title: isFrench ? "Interface" : "Interface",
+      icon: <Monitor size={23} />,
+      title: isFrench ? "Une interface moderne" : "A Modern Interface",
       description: isFrench
-        ? "Découvre le design, l'organisation et la navigation du logiciel."
-        : "Explore the software design, layout and navigation."
+        ? "Une expÃƒÂ©rience visuelle pensÃƒÂ©e pour ÃƒÂªtre claire et agrÃƒÂ©able."
+        : "A visual experience designed to feel clean and intuitive."
     },
     {
-      icon: <Layers size={25} />,
-      title: isFrench ? "Fonctionnalités" : "Features",
+      icon: <Layers size={23} />,
+      title: isFrench ? "Un univers connectÃƒÂ©" : "A Connected Universe",
       description: isFrench
-        ? "Explore les différents outils qui composent l'expérience NEXORA."
-        : "Explore the different tools that make up the NEXORA experience."
+        ? "Les diffÃƒÂ©rentes facettes du gaming rÃƒÂ©unies dans un mÃƒÂªme projet."
+        : "Different aspects of gaming brought together in one project."
     },
     {
-      icon: <Zap size={25} />,
-      title: isFrench ? "Expérience" : "Experience",
+      icon: <Zap size={23} />,
+      title: isFrench ? "Une vision ambitieuse" : "An Ambitious Vision",
       description: isFrench
-        ? "Découvre comment NEXORA rassemble les joueurs dans un seul environnement."
-        : "Discover how NEXORA brings players together in one environment."
+        ? "Un projet qui ÃƒÂ©voluera progressivement avec de nouvelles idÃƒÂ©es."
+        : "A project that will evolve over time with new ideas."
     }
   ];
 
   return (
-    <main className="feature-page">
+    <main className="demo-page">
       <section className="premium-hero">
         <div className="hero-glow"></div>
         <div className="hero-grid"></div>
@@ -50,133 +50,177 @@ function Demo() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            NEXORA SOFTWARE
+            {isFrench ? "PRÃƒâ€°SENTATION NEXORA" : "NEXORA PRESENTATION"}
           </div>
 
           <h1>
-            {isFrench
-              ? "DÉCOUVRE NEXORA."
-              : "DISCOVER NEXORA."}
+            {isFrench ? (
+              <>
+                DÃƒâ€°COUVRE
+                <br />
+                <span className="gradient-text">L'EXPÃƒâ€°RIENCE.</span>
+              </>
+            ) : (
+              <>
+                DISCOVER
+                <br />
+                <span className="gradient-text">THE EXPERIENCE.</span>
+              </>
+            )}
           </h1>
 
           <p className="hero-description">
             {isFrench
-              ? "Entre dans l'univers NEXORA et découvre le logiciel à travers une présentation immersive de son interface et de ses fonctionnalités."
-              : "Step into the NEXORA universe and discover the software through an immersive presentation of its interface and features."}
+              ? "DÃƒÂ©couvre l'univers de NEXORA, sa vision et les possibilitÃƒÂ©s que le projet souhaite apporter aux joueurs."
+              : "Discover the world of NEXORA, its vision and the possibilities it aims to bring to gamers."}
           </p>
+
+          <div className="hero-actions">
+            <a href="#presentation" className="button-primary">
+              {isFrench ? "Voir la prÃƒÂ©sentation" : "View Presentation"}
+              <Play size={17} />
+            </a>
+
+            <Link to="/features" className="button-secondary">
+              {isFrench ? "Les fonctionnalitÃƒÂ©s" : "Features"}
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="home-demo">
+      {/* PRESENTATION AREA */}
+
+      <section className="home-demo" id="presentation">
         <div className="demo-content">
           <div className="section-tag">
-            <Sparkles size={16} />
-            {isFrench ? "PRÉSENTATION DU LOGICIEL" : "SOFTWARE PRESENTATION"}
+            <Eye size={16} />
+            {isFrench ? "APERÃƒâ€¡U DU PROJET" : "PROJECT OVERVIEW"}
           </div>
 
           <h2>
             {isFrench
-              ? "Tout commence ici."
-              : "It all starts here."}
+              ? "Un premier aperÃƒÂ§u de NEXORA."
+              : "Your first look at NEXORA."}
           </h2>
 
           <p>
             {isFrench
-              ? "Une première découverte de NEXORA, de son interface et de l'expérience imaginée pour les joueurs."
-              : "An introduction to NEXORA, its interface and the experience designed for gamers."}
+              ? "La dÃƒÂ©monstration complÃƒÂ¨te sera ajoutÃƒÂ©e ici lorsque l'interface du logiciel sera prÃƒÂªte."
+              : "The complete demonstration will be added here once the software interface is ready."}
           </p>
 
           <div className="demo-screen">
             <div className="demo-screen-content">
               <div className="mini-logo">N</div>
 
-              <div className="demo-coming-icon">
-                <Play size={26} />
+              <span>NEXORA</span>
+
+              <div className="demo-play">
+                <Play size={27} />
               </div>
 
-              <h3>
+              <span className="demo-caption">
                 {isFrench
-                  ? "La présentation arrive bientôt"
-                  : "Presentation coming soon"}
-              </h3>
-
-              <span>
-                {isFrench
-                  ? "LA VIDÉO SERA DISPONIBLE ICI"
-                  : "THE VIDEO WILL BE AVAILABLE HERE"}
+                  ? "DÃƒâ€°MONSTRATION EN PRÃƒâ€°PARATION"
+                  : "DEMO IN PREPARATION"}
               </span>
             </div>
           </div>
 
-          <div className="demo-video-note">
-            <Eye size={17} />
-            <span>
-              {isFrench
-                ? "Une démonstration complète du logiciel sera ajoutée prochainement."
-                : "A complete software demonstration will be added soon."}
-            </span>
+          <div className="demo-status">
+            <span className="status-dot"></span>
+            {isFrench
+              ? "La prÃƒÂ©sentation vidÃƒÂ©o arrive prochainement."
+              : "Video presentation coming soon."}
           </div>
         </div>
       </section>
 
+      {/* HIGHLIGHTS */}
+
       <section className="home-features">
         <div className="features-heading">
           <div className="section-tag">
-            <Gamepad2 size={16} />
-            {isFrench ? "À DÉCOUVRIR" : "WHAT TO EXPECT"}
+            <Sparkles size={16} />
+            {isFrench ? "L'EXPÃƒâ€°RIENCE NEXORA" : "THE NEXORA EXPERIENCE"}
           </div>
 
           <h2>
             {isFrench
-              ? "Explore l'univers NEXORA."
-              : "Explore the NEXORA universe."}
+              ? "Une vision construite autour des joueurs."
+              : "A vision built around gamers."}
           </h2>
 
           <p>
             {isFrench
-              ? "La démonstration te permettra de découvrir les principaux aspects du logiciel."
-              : "The demonstration will introduce you to the main aspects of the software."}
+              ? "Trois grandes orientations qui dÃƒÂ©finissent l'identitÃƒÂ© du projet."
+              : "Three main directions that define the project's identity."}
           </p>
         </div>
 
-        <div className="demo-details">
-          {highlights.map((item) => (
-            <div className="feature-card" key={item.title}>
-              <div className="feature-icon">
-                {item.icon}
+        <div className="feature-grid">
+          {highlights.map((item, index) => (
+            <article className="feature-card" key={item.title}>
+              <div className="feature-card-top">
+                <div className="feature-icon">{item.icon}</div>
+                <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
 
               <h3>{item.title}</h3>
               <p>{item.description}</p>
 
               <div className="feature-card-line"></div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
+
+      {/* PROJECT VISION */}
+
+      <section className="home-intro">
+        <div className="section-tag">
+          <Gamepad2 size={16} />
+          {isFrench ? "PENSÃƒâ€° POUR LE GAMING" : "MADE FOR GAMING"}
+        </div>
+
+        <h2>
+          {isFrench
+            ? "Le projet ne fait que commencer."
+            : "This is only the beginning."}
+        </h2>
+
+        <p>
+          {isFrench
+            ? "NEXORA est encore en dÃƒÂ©veloppement. Chaque ÃƒÂ©tape permettra de construire progressivement l'expÃƒÂ©rience que nous souhaitons proposer."
+            : "NEXORA is still in development. Every step will help shape the experience we want to deliver."}
+        </p>
+      </section>
+
+      {/* CTA */}
 
       <section className="home-download">
         <div className="download-glow"></div>
 
         <div className="section-tag">
           <Sparkles size={16} />
-          {isFrench ? "ENVIE D'EN SAVOIR PLUS ?" : "WANT TO KNOW MORE?"}
+          {isFrench ? "CONTINUE L'EXPLORATION" : "KEEP EXPLORING"}
         </div>
 
         <h2>
           {isFrench
-            ? "Découvre toutes les fonctionnalités."
-            : "Discover all the features."}
+            ? "DÃƒÂ©couvre les ambitions de NEXORA."
+            : "Discover the ambitions behind NEXORA."}
         </h2>
 
         <p>
           {isFrench
-            ? "Explore tout ce que NEXORA prépare pour les joueurs."
-            : "Explore everything NEXORA has planned for gamers."}
+            ? "Apprends-en davantage sur la mission et les objectifs du projet."
+            : "Learn more about the mission and goals behind the project."}
         </p>
 
-        <Link to="/features" className="button-primary">
-          {isFrench ? "Explorer les fonctionnalités" : "Explore features"}
+        <Link to="/about" className="button-primary">
+          {isFrench ? "Ãƒâ‚¬ propos de NEXORA" : "About NEXORA"}
           <ArrowRight size={18} />
         </Link>
       </section>

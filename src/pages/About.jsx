@@ -8,7 +8,10 @@ import {
   Users,
   Gamepad2,
   Trophy,
-  ArrowRight
+  ArrowRight,
+  Lightbulb,
+  Compass,
+  ShieldCheck
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -20,30 +23,63 @@ function About() {
 
   const values = [
     {
-      icon: <Users size={25} />,
+      icon: <Users size={24} />,
       title: isFrench ? "Connexion" : "Connection",
       description: isFrench
-        ? "Rapprocher les joueurs et faciliter les rencontres autour des jeux."
-        : "Bringing gamers closer and making it easier to connect through games."
+        ? "Créer des liens entre les joueurs et rapprocher les communautés."
+        : "Creating connections between players and bringing communities closer."
     },
     {
-      icon: <Gamepad2 size={25} />,
-      title: isFrench ? "Communauté" : "Community",
+      icon: <Lightbulb size={24} />,
+      title: isFrench ? "Innovation" : "Innovation",
       description: isFrench
-        ? "Créer un environnement où chacun peut échanger, partager et jouer ensemble."
-        : "Creating an environment where everyone can interact, share and play together."
+        ? "Imaginer de nouvelles façons de vivre et de partager le gaming."
+        : "Imagining new ways to experience and share gaming."
     },
     {
-      icon: <Trophy size={25} />,
-      title: isFrench ? "Progression" : "Progress",
+      icon: <ShieldCheck size={24} />,
+      title: isFrench ? "Confiance" : "Trust",
       description: isFrench
-        ? "Encourager les joueurs à évoluer, relever des défis et atteindre leurs objectifs."
-        : "Encouraging players to improve, take on challenges and reach their goals."
+        ? "Construire un environnement accueillant et agréable pour tous."
+        : "Building a welcoming and enjoyable environment for everyone."
+    },
+    {
+      icon: <Rocket size={24} />,
+      title: isFrench ? "Ambition" : "Ambition",
+      description: isFrench
+        ? "Faire évoluer le projet étape après étape."
+        : "Growing the project one step at a time."
+    }
+  ];
+
+  const goals = [
+    {
+      number: "01",
+      title: isFrench ? "Rassembler" : "Bring Together",
+      description: isFrench
+        ? "Réunir les joueurs autour d'un espace commun."
+        : "Bring players together in one shared space."
+    },
+    {
+      number: "02",
+      title: isFrench ? "Connecter" : "Connect",
+      description: isFrench
+        ? "Faciliter les rencontres et les échanges."
+        : "Make it easier to meet and interact."
+    },
+    {
+      number: "03",
+      title: isFrench ? "Développer" : "Develop",
+      description: isFrench
+        ? "Faire grandir une expérience gaming complète."
+        : "Build a complete gaming experience."
     }
   ];
 
   return (
-    <main className="feature-page">
+    <main className="about-page">
+      {/* HERO */}
+
       <section className="premium-hero">
         <div className="hero-glow"></div>
         <div className="hero-grid"></div>
@@ -51,24 +87,48 @@ function About() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            ABOUT NEXORA
+            {isFrench ? "À PROPOS DE NEXORA" : "ABOUT NEXORA"}
           </div>
 
           <h1>
-            {isFrench
-              ? "BIENVENUE DANS NEXORA."
-              : "WELCOME TO NEXORA."}
+            {isFrench ? (
+              <>
+                UNE VISION.
+                <br />
+                <span className="gradient-text">UN NOUVEL UNIVERS.</span>
+              </>
+            ) : (
+              <>
+                ONE VISION.
+                <br />
+                <span className="gradient-text">A NEW UNIVERSE.</span>
+              </>
+            )}
           </h1>
 
           <p className="hero-description">
             {isFrench
-              ? "Un projet imaginé avec une ambition : rapprocher les joueurs et réunir leur univers gaming dans un seul environnement."
-              : "A project built around one ambition: bringing gamers closer and uniting their gaming world in one environment."}
+              ? "NEXORA est un projet né d'une ambition : imaginer une nouvelle manière de connecter les joueurs et de réunir leurs expériences gaming."
+              : "NEXORA is a project born from one ambition: to imagine a new way to connect players and bring their gaming experiences together."}
           </p>
+
+          <div className="hero-actions">
+            <a href="#mission" className="button-primary">
+              {isFrench ? "Notre mission" : "Our Mission"}
+              <ArrowRight size={18} />
+            </a>
+
+            <Link to="/features" className="button-secondary">
+              {isFrench ? "Découvrir le projet" : "Explore the Project"}
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="home-intro">
+      {/* INTRODUCTION */}
+
+      <section className="home-intro" id="mission">
         <div className="section-tag">
           <Sparkles size={16} />
           {isFrench ? "L'ORIGINE DU PROJET" : "THE IDEA BEHIND IT"}
@@ -76,14 +136,14 @@ function About() {
 
         <h2>
           {isFrench
-            ? "Une idée. Un univers. Une ambition."
-            : "One idea. One universe. One ambition."}
+            ? "Le gaming est plus qu'un jeu."
+            : "Gaming is more than just a game."}
         </h2>
 
         <p>
           {isFrench
-            ? "NEXORA part d'une idée simple : les joueurs utilisent différents outils pour communiquer, trouver des coéquipiers, suivre leurs performances et faire vivre leurs communautés. Pourquoi ne pas réunir tout cela au même endroit ?"
-            : "NEXORA starts with a simple idea: gamers use different tools to communicate, find teammates, track their performance and build communities. Why not bring it all together in one place?"}
+            ? "Derrière chaque partie, il y a des rencontres, des équipes, des communautés et des souvenirs. NEXORA souhaite réunir ces différentes expériences dans un environnement pensé pour les joueurs."
+            : "Behind every game are connections, teams, communities and memories. NEXORA aims to bring these experiences together in an environment designed for players."}
         </p>
 
         <div className="intro-decoration">
@@ -91,78 +151,91 @@ function About() {
         </div>
       </section>
 
-      <section className="home-features">
+      {/* MISSION / VISION / AMBITION */}
+
+      <section className="about-pillars">
         <div className="features-heading">
           <div className="section-tag">
-            <Target size={16} />
-            {isFrench ? "NOTRE OBJECTIF" : "OUR PURPOSE"}
+            <Compass size={16} />
+            {isFrench ? "NOS FONDATIONS" : "OUR FOUNDATIONS"}
           </div>
 
           <h2>
             {isFrench
-              ? "Pourquoi NEXORA existe."
-              : "Why NEXORA exists."}
+              ? "Ce qui guide NEXORA."
+              : "What drives NEXORA."}
           </h2>
 
           <p>
             {isFrench
-              ? "Construire une expérience pensée autour des joueurs et de leurs besoins."
-              : "Building an experience designed around gamers and their needs."}
+              ? "Trois principes qui orientent le développement du projet."
+              : "Three principles guiding the project's development."}
           </p>
         </div>
 
         <div className="feature-grid">
-          <div className="feature-card">
-            <div className="feature-icon">
-              <Target size={25} />
+          <article className="feature-card">
+            <div className="feature-card-top">
+              <div className="feature-icon">
+                <Target size={23} />
+              </div>
+              <span>01</span>
             </div>
 
             <h3>{isFrench ? "Notre mission" : "Our Mission"}</h3>
 
             <p>
               {isFrench
-                ? "Faciliter les rencontres entre joueurs, encourager le jeu en équipe et donner aux communautés les outils pour se développer."
-                : "Make it easier for gamers to connect, encourage teamwork and give communities the tools to grow."}
+                ? "Créer un espace qui facilite les connexions entre joueurs et communautés."
+                : "Create a space that makes connections between players and communities easier."}
             </p>
 
             <div className="feature-card-line"></div>
-          </div>
+          </article>
 
-          <div className="feature-card">
-            <div className="feature-icon">
-              <Eye size={25} />
+          <article className="feature-card">
+            <div className="feature-card-top">
+              <div className="feature-icon">
+                <Eye size={23} />
+              </div>
+              <span>02</span>
             </div>
 
             <h3>{isFrench ? "Notre vision" : "Our Vision"}</h3>
 
             <p>
               {isFrench
-                ? "Faire de NEXORA un environnement complet où chaque joueur peut trouver sa place, rencontrer d'autres passionnés et progresser."
-                : "Make NEXORA a complete environment where every gamer can find their place, meet other enthusiasts and improve."}
+                ? "Imaginer un univers gaming dans lequel chacun peut trouver sa place."
+                : "Imagine a gaming universe where everyone can find their place."}
             </p>
 
             <div className="feature-card-line"></div>
-          </div>
+          </article>
 
-          <div className="feature-card">
-            <div className="feature-icon">
-              <Rocket size={25} />
+          <article className="feature-card">
+            <div className="feature-card-top">
+              <div className="feature-icon">
+                <Rocket size={23} />
+              </div>
+              <span>03</span>
             </div>
 
             <h3>{isFrench ? "Notre ambition" : "Our Ambition"}</h3>
 
             <p>
               {isFrench
-                ? "Faire évoluer le projet étape par étape, améliorer l'expérience et construire quelque chose de durable."
-                : "Develop the project step by step, improve the experience and build something that lasts."}
+                ? "Faire évoluer NEXORA progressivement pour construire une expérience solide."
+                : "Grow NEXORA step by step and build a solid experience."}
             </p>
 
             <div className="feature-card-line"></div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <section className="home-features">
+      {/* VALUES */}
+
+      <section className="about-values">
         <div className="features-heading">
           <div className="section-tag">
             <Heart size={16} />
@@ -171,55 +244,92 @@ function About() {
 
           <h2>
             {isFrench
-              ? "Au cœur de NEXORA."
-              : "At the heart of NEXORA."}
+              ? "Les principes derrière chaque idée."
+              : "The principles behind every idea."}
           </h2>
 
           <p>
             {isFrench
-              ? "Trois idées fondamentales guident le développement du projet."
-              : "Three fundamental ideas guide the development of this project."}
+              ? "L'identité que nous souhaitons donner à NEXORA."
+              : "The identity we want NEXORA to represent."}
           </p>
         </div>
 
         <div className="feature-grid">
-          {values.map((value) => (
-            <div className="feature-card" key={value.title}>
-              <div className="feature-icon">
-                {value.icon}
+          {values.map((value, index) => (
+            <article className="feature-card" key={value.title}>
+              <div className="feature-card-top">
+                <div className="feature-icon">{value.icon}</div>
+                <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
 
               <h3>{value.title}</h3>
               <p>{value.description}</p>
 
               <div className="feature-card-line"></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* GOALS */}
+
+      <section className="about-goals">
+        <div className="features-heading">
+          <div className="section-tag">
+            <Gamepad2 size={16} />
+            {isFrench ? "NOS OBJECTIFS" : "OUR GOALS"}
+          </div>
+
+          <h2>
+            {isFrench
+              ? "Construire étape par étape."
+              : "Building step by step."}
+          </h2>
+        </div>
+
+        <div className="roadmap-list">
+          {goals.map((goal) => (
+            <div className="roadmap-item" key={goal.number}>
+              <div className="roadmap-number">{goal.number}</div>
+
+              <div className="roadmap-content">
+                <h3>{goal.title}</h3>
+                <p>{goal.description}</p>
+              </div>
+
+              <span className="roadmap-status">
+                {isFrench ? "OBJECTIF" : "GOAL"}
+              </span>
             </div>
           ))}
         </div>
       </section>
 
+      {/* CTA */}
+
       <section className="home-download">
         <div className="download-glow"></div>
 
         <div className="section-tag">
-          <Sparkles size={16} />
-          {isFrench ? "L'AVENIR DE NEXORA" : "THE FUTURE OF NEXORA"}
+          <Trophy size={16} />
+          {isFrench ? "L'AVENTURE CONTINUE" : "THE JOURNEY CONTINUES"}
         </div>
 
         <h2>
           {isFrench
-            ? "L'aventure ne fait que commencer."
-            : "The journey is just beginning."}
+            ? "Découvre la suite de NEXORA."
+            : "Discover what's next for NEXORA."}
         </h2>
 
         <p>
           {isFrench
-            ? "NEXORA est un projet en développement, construit avec l'envie de proposer une nouvelle expérience aux joueurs. Et ce n'est que le début."
-            : "NEXORA is a project in development, built with the ambition of offering gamers a new experience. And this is only the beginning."}
+            ? "Explore les fonctionnalités imaginées pour donner vie à cette vision."
+            : "Explore the features envisioned to bring this vision to life."}
         </p>
 
         <Link to="/features" className="button-primary">
-          {isFrench ? "Découvrir NEXORA" : "Discover NEXORA"}
+          {isFrench ? "Explorer les fonctionnalités" : "Explore Features"}
           <ArrowRight size={18} />
         </Link>
       </section>

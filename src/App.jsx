@@ -1,7 +1,13 @@
 
-import { NavLink, Routes, Route } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { NavLink, Routes, Route, useLocation } from "react-router-dom";
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+  Globe,
+  ChevronDown
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Home from "./pages/Home";
@@ -15,65 +21,71 @@ import "./App.css";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
+  const location = useLocation();
 
   const isFrench = i18n.resolvedLanguage === "fr";
 
-  const closeMenu = () => setMenuOpen(false);
-
-  const changeLanguage = (event) => {
-    const language = event.target.value;
+  const changeLanguage = (language) => {
     i18n.changeLanguage(language);
     localStorage.setItem("nexora-language", language);
   };
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const links = [
+    { to: "/", label: isFrench ? "Accueil" : "Home" },
+    { to: "/features", label: isFrench ? "Fonctionnalités" : "Features" },
+    { to: "/demo", label: isFrench ? "Démonstration" : "Demo" },
+    { to: "/about", label: isFrench ? "À propos" : "About" },
+    { to: "/community", label: isFrench ? "Communauté" : "Community" }
+  ];
 
   return (
     <div className="site">
       <header className="navbar">
         <NavLink to="/" className="brand" onClick={closeMenu}>
           <div className="brand-icon">N</div>
-          <span>NEXORA<span className="brand-dot">.</span></span>
+          <span>
+            NEXORA<span className="brand-dot">.</span>
+          </span>
         </NavLink>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <NavLink to="/" onClick={closeMenu}>
-            {isFrench ? "Accueil" : "Home"}
-          </NavLink>
-
-          <NavLink to="/features" onClick={closeMenu}>
-            {isFrench ? "Fonctionnalités" : "Features"}
-          </NavLink>
-
-          <NavLink to="/demo" onClick={closeMenu}>
-            {isFrench ? "Démonstration" : "Demo"}
-          </NavLink>
-
-          <NavLink to="/download" onClick={closeMenu}>
-            {isFrench ? "Télécharger" : "Download"}
-          </NavLink>
-
-          <NavLink to="/about" onClick={closeMenu}>
-            {isFrench ? "À propos" : "About"}
-          </NavLink>
-
-          <NavLink to="/community" onClick={closeMenu}>
-            {isFrench ? "Communauté" : "Community"}
-          </NavLink>
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                isActive ? "active" : ""
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="nav-actions">
-          <select
-            className="language-select"
-            value={i18n.resolvedLanguage || i18n.language}
-            onChange={changeLanguage}
-            aria-label="Choose language"
-          >
-            <option value="en">EN</option>
-            <option value="fr">FR</option>
-          </select>
+          <div className="language-wrapper">
+            <Globe size={15} />
+
+            <select
+              className="language-select"
+              value={isFrench ? "fr" : "en"}
+              onChange={(event) => changeLanguage(event.target.value)}
+              aria-label="Choose language"
+            >
+              <option value="en">EN</option>
+              <option value="fr">FR</option>
+            </select>
+
+            <ChevronDown size={13} />
+          </div>
 
           <NavLink to="/download" className="nav-cta">
-            {isFrench ? "Télécharger" : "Download"}
+            {isFrench ? "Téléchargement" : "Download"}
             <ArrowUpRight size={16} />
           </NavLink>
         </div>
@@ -81,33 +93,56 @@ function App() {
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? <X /> : <Menu />}
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
       </header>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/features" element={<Features />} />
-        <Route path="/demo" element={<Demo />} />
-        <Route path="/download" element={<Download />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/community" element={<Community />} />
-      </Routes>
+      <div key={location.pathname} className="page-transition">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/demo" element={<Demo />} />
+          <Route path="/download" element={<Download />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/community" element={<Community />} />
+        </Routes>
+      </div>
 
       <footer className="footer">
-        <NavLink to="/" className="brand">
-          <div className="brand-icon">N</div>
-          <span>NEXORA<span className="brand-dot">.</span></span>
-        </NavLink>
+        <div className="footer-main">
+          <NavLink to="/" className="brand" onClick={closeMenu}>
+            <div className="brand-icon">N</div>
+            <span>
+              NEXORA<span className="brand-dot">.</span>
+            </span>
+          </NavLink>
 
-        <span className="footer-copy">
-          {t("footer.copyright")}
-        </span>
+          <p>
+            {isFrench
+              ? "Un univers gaming. Une expérience connectée."
+              : "One gaming universe. One connected experience."}
+          </p>
 
-        <NavLink to="/" className="back-top">
-          {t("footer.backTop")}
-        </NavLink>
+          <NavLink to="/download" className="footer-download">
+            {isFrench ? "Découvrir NEXORA" : "Discover NEXORA"}
+            <ArrowUpRight size={16} />
+          </NavLink>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            {isFrench
+              ? "© 2026 NEXORA. TOUS DROITS RÉSERVÉS."
+              : "© 2026 NEXORA. ALL RIGHTS RESERVED."}
+          </span>
+
+          <NavLink to="/" className="back-top">
+            {isFrench ? "RETOUR EN HAUT ↑" : "BACK TO TOP ↑"}
+          </NavLink>
+        </div>
       </footer>
     </div>
   );
