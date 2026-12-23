@@ -10,7 +10,9 @@ import {
   Lightbulb,
   ShieldCheck,
   Globe,
-  ArrowRight
+  ArrowRight,
+  MessagesSquare,
+  Zap
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -26,67 +28,68 @@ function Community() {
     {
       icon: <MessageCircle size={25} />,
       number: "01",
-      title: "Discussions",
+      title: isFrench ? "Discussions" : "Discussions",
       description: isFrench
-        ? "Un espace pour échanger, partager des idées et rencontrer d'autres joueurs."
-        : "A space to chat, share ideas and meet other players.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "Échange avec les membres, partage tes idées et fais de nouvelles rencontres."
+        : "Chat with members, share your ideas and meet new people.",
+      status: isFrench ? "À DÉCOUVRIR" : "EXPLORE"
     },
     {
       icon: <Newspaper size={25} />,
       number: "02",
       title: isFrench ? "Actualités" : "News & Updates",
       description: isFrench
-        ? "Retrouve les informations et les nouveautés concernant NEXORA."
-        : "Stay informed about NEXORA news and announcements.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "Reste informé des nouveautés et des annonces concernant NEXORA."
+        : "Stay up to date with NEXORA news and announcements.",
+      status: isFrench ? "À DÉCOUVRIR" : "EXPLORE"
     },
     {
       icon: <CalendarDays size={25} />,
       number: "03",
       title: isFrench ? "Événements" : "Events",
       description: isFrench
-        ? "Des événements pour réunir les joueurs et faire vivre la communauté."
-        : "Events designed to bring players together and grow the community.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "Participe aux événements et partage des moments avec la communauté."
+        : "Join events and share great moments with the community.",
+      status: isFrench ? "À DÉCOUVRIR" : "EXPLORE"
     },
     {
       icon: <Gamepad2 size={25} />,
       number: "04",
       title: "Gaming",
       description: isFrench
-        ? "Partage tes jeux favoris et découvre de nouveaux coéquipiers."
-        : "Share your favorite games and discover new teammates.",
-      status: isFrench ? "À VENIR" : "COMING SOON"
+        ? "Trouve des coéquipiers, découvre des jeux et joue ensemble."
+        : "Find teammates, discover games and play together.",
+      status: isFrench ? "À DÉCOUVRIR" : "EXPLORE"
     }
   ];
 
   const values = [
     {
       icon: <Heart size={23} />,
-      title: "Respect",
+      title: isFrench ? "Respect" : "Respect",
       description: isFrench
-        ? "Une communauté accueillante où chacun a sa place."
-        : "A welcoming community where everyone belongs."
+        ? "Une communauté accueillante où chacun peut trouver sa place."
+        : "A welcoming community where everyone can feel at home."
     },
     {
       icon: <Users size={23} />,
       title: isFrench ? "Entraide" : "Support",
       description: isFrench
-        ? "Avancer ensemble et s'aider mutuellement."
-        : "Growing together and helping each other."
+        ? "S'entraider, progresser et avancer ensemble."
+        : "Helping each other, improving and growing together."
     },
     {
       icon: <Lightbulb size={23} />,
       title: isFrench ? "Créativité" : "Creativity",
       description: isFrench
-        ? "Partager des idées et construire quelque chose ensemble."
-        : "Sharing ideas and building something together."
+        ? "Partager des idées et construire de nouveaux projets."
+        : "Sharing ideas and building new projects."
     }
   ];
 
   return (
     <main className="community-page">
+
       {/* HERO */}
 
       <section className="premium-hero">
@@ -117,13 +120,13 @@ function Community() {
 
           <p className="hero-description">
             {isFrench
-              ? "NEXORA a pour ambition de rassembler les joueurs autour d'une communauté ouverte, active et passionnée par le gaming."
-              : "NEXORA aims to bring players together through an open, active community built around gaming."}
+              ? "Un espace pour les joueurs, les passionnés de technologie et tous ceux qui souhaitent faire partie de l'aventure NEXORA."
+              : "A place for gamers, technology enthusiasts and everyone who wants to be part of the NEXORA journey."}
           </p>
 
           <div className="hero-actions">
-            <a href="#community-spaces" className="button-primary">
-              {isFrench ? "Découvrir la communauté" : "Explore the Community"}
+            <a href="#community-discord" className="button-primary">
+              {isFrench ? "Rejoindre la communauté" : "Join the Community"}
               <ArrowRight size={18} />
             </a>
 
@@ -137,7 +140,7 @@ function Community() {
 
       {/* INTRODUCTION */}
 
-      <section className="home-intro" id="community-spaces">
+      <section className="home-intro">
         <div className="section-tag">
           <Globe size={16} />
           {isFrench ? "UN ESPACE POUR TOUS" : "A SPACE FOR EVERYONE"}
@@ -151,8 +154,8 @@ function Community() {
 
         <p>
           {isFrench
-            ? "Que tu sois là pour discuter, jouer, partager tes idées ou découvrir de nouvelles personnes, NEXORA souhaite devenir un point de rencontre pour les passionnés de gaming."
-            : "Whether you want to chat, play, share ideas or meet new people, NEXORA aims to become a meeting point for gaming enthusiasts."}
+            ? "NEXORA souhaite créer un environnement où les joueurs peuvent discuter, jouer, partager leurs expériences et rencontrer de nouvelles personnes."
+            : "NEXORA aims to create an environment where players can chat, play, share experiences and meet new people."}
         </p>
       </section>
 
@@ -162,19 +165,19 @@ function Community() {
         <div className="features-heading">
           <div className="section-tag">
             <Sparkles size={16} />
-            {isFrench ? "LES ESPACES COMMUNAUTAIRES" : "COMMUNITY SPACES"}
+            {isFrench ? "L'EXPÉRIENCE NEXORA" : "THE NEXORA EXPERIENCE"}
           </div>
 
           <h2>
             {isFrench
-              ? "Une communauté pleine de possibilités."
-              : "A community full of possibilities."}
+              ? "Tout commence ensemble."
+              : "Everything starts together."}
           </h2>
 
           <p>
             {isFrench
-              ? "Voici les espaces que nous souhaitons développer autour de NEXORA."
-              : "Discover the spaces we plan to develop around NEXORA."}
+              ? "Découvre les différents espaces de notre communauté."
+              : "Discover the different spaces within our community."}
           </p>
         </div>
 
@@ -202,6 +205,50 @@ function Community() {
         </div>
       </section>
 
+      {/* DISCORD PRESENTATION */}
+
+      <section className="community-spaces" id="community-discord">
+        <div className="home-download">
+          <div className="download-glow"></div>
+
+          <div className="section-tag">
+            <MessagesSquare size={17} />
+            {isFrench ? "NOTRE SERVEUR DISCORD" : "OUR DISCORD SERVER"}
+          </div>
+
+          <h2>
+            {isFrench
+              ? "L'aventure continue sur Discord."
+              : "The journey continues on Discord."}
+          </h2>
+
+          <p>
+            {isFrench
+              ? "Retrouve la communauté NEXORA sur Discord. Discute, joue, partage tes idées et rencontre les autres membres."
+              : "Find the NEXORA community on Discord. Chat, play, share your ideas and meet other members."}
+          </p>
+
+          <div className="hero-actions">
+            <a
+              href={discordLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-primary"
+            >
+              {isFrench ? "Rejoindre le Discord" : "Join the Discord"}
+              <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <div className="community-card-bottom">
+            <span className="community-status">
+              <span className="status-dot"></span>
+              {isFrench ? "INVITATION DISPONIBLE" : "INVITE AVAILABLE"}
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* VALUES */}
 
       <section className="about-values">
@@ -219,8 +266,8 @@ function Community() {
 
           <p>
             {isFrench
-              ? "Les valeurs que nous souhaitons mettre au cœur de cette communauté."
-              : "The values we want at the heart of this community."}
+              ? "Les valeurs que nous voulons placer au cœur de notre communauté."
+              : "The values we want at the heart of our community."}
           </p>
         </div>
 
@@ -241,26 +288,26 @@ function Community() {
         </div>
       </section>
 
-      {/* DISCORD CTA */}
+      {/* FINAL CTA */}
 
       <section className="home-download">
         <div className="download-glow"></div>
 
         <div className="section-tag">
-          <MessageCircle size={16} />
-          {isFrench ? "REJOINS LA COMMUNAUTÉ" : "JOIN THE COMMUNITY"}
+          <Zap size={16} />
+          {isFrench ? "L'AVENTURE COMMENCE" : "THE JOURNEY BEGINS"}
         </div>
 
         <h2>
           {isFrench
-            ? "On se retrouve sur Discord ?"
-            : "See you on Discord?"}
+            ? "Prêt à découvrir NEXORA ?"
+            : "Ready to discover NEXORA?"}
         </h2>
 
         <p>
           {isFrench
-            ? "Rejoins NEXORA, rencontre d'autres joueurs et participe à la vie de notre communauté."
-            : "Join NEXORA, meet other players and become part of our community."}
+            ? "Rejoins-nous et participe à la construction de notre communauté."
+            : "Join us and become part of our growing community."}
         </p>
 
         <a
@@ -269,38 +316,11 @@ function Community() {
           rel="noopener noreferrer"
           className="button-primary"
         >
-          {isFrench ? "Rejoindre notre Discord" : "Join our Discord"}
+          {isFrench ? "Nous rejoindre" : "Join us"}
           <ArrowRight size={18} />
         </a>
       </section>
 
-      {/* FINAL CTA */}
-
-      <section className="home-download">
-        <div className="download-glow"></div>
-
-        <div className="section-tag">
-          <Users size={16} />
-          {isFrench ? "L'AVENTURE COMMENCE" : "THE JOURNEY BEGINS"}
-        </div>
-
-        <h2>
-          {isFrench
-            ? "Découvre ce que nous préparons."
-            : "Discover what we're building."}
-        </h2>
-
-        <p>
-          {isFrench
-            ? "Explore le projet et découvre les ambitions de NEXORA."
-            : "Explore the project and discover the ambitions behind NEXORA."}
-        </p>
-
-        <Link to="/about" className="button-primary">
-          {isFrench ? "À propos de NEXORA" : "About NEXORA"}
-          <ArrowRight size={18} />
-        </Link>
-      </section>
     </main>
   );
 }
