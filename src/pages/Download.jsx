@@ -23,34 +23,34 @@ function DownloadPage() {
   const requirements = [
     {
       icon: <Monitor size={21} />,
-      title: isFrench ? "SystÃ¨me" : "Operating System",
+      title: isFrench ? "Système" : "Operating System",
       value: "Windows",
       description: isFrench
-        ? "Configuration dÃ©finitive Ã  confirmer."
+        ? "Configuration définitive à confirmer."
         : "Final requirements to be confirmed."
     },
     {
       icon: <Cpu size={21} />,
       title: isFrench ? "Processeur" : "Processor",
-      value: isFrench ? "Ã€ confirmer" : "To be confirmed",
+      value: isFrench ? "À confirmer" : "To be confirmed",
       description: isFrench
-        ? "Les besoins seront prÃ©cisÃ©s avant la sortie."
+        ? "Les besoins seront précisés avant la sortie."
         : "Requirements will be announced before release."
     },
     {
       icon: <HardDrive size={21} />,
       title: isFrench ? "Stockage" : "Storage",
-      value: isFrench ? "Ã€ confirmer" : "To be confirmed",
+      value: isFrench ? "À confirmer" : "To be confirmed",
       description: isFrench
-        ? "La taille de l'installation sera communiquÃ©e plus tard."
+        ? "La taille de l'installation sera communiquée plus tard."
         : "Installation size will be announced later."
     },
     {
       icon: <Code2 size={21} />,
       title: isFrench ? "Version" : "Version",
-      value: "0.1.0 â€” Planned",
+      value: "0.1.0 — Planned",
       description: isFrench
-        ? "PremiÃ¨re version publique Ã  venir."
+        ? "Première version publique à venir."
         : "First public release planned."
     }
   ];
@@ -58,23 +58,23 @@ function DownloadPage() {
   const updates = [
     {
       number: "01",
-      title: isFrench ? "DÃ©veloppement" : "Development",
+      title: isFrench ? "Développement" : "Development",
       description: isFrench
-        ? "Construction des premiÃ¨res fonctionnalitÃ©s."
+        ? "Construction des premières fonctionnalités."
         : "Building the first features."
     },
     {
       number: "02",
       title: isFrench ? "Tests" : "Testing",
       description: isFrench
-        ? "VÃ©rifications et amÃ©liorations avant la sortie."
+        ? "Vérifications et améliorations avant la sortie."
         : "Checks and improvements before release."
     },
     {
       number: "03",
       title: isFrench ? "Lancement" : "Launch",
       description: isFrench
-        ? "Mise Ã  disposition de la premiÃ¨re version."
+        ? "Mise à disposition de la première version."
         : "Making the first version available."
     }
   ];
@@ -90,13 +90,13 @@ function DownloadPage() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            {isFrench ? "CENTRE DE TÃ‰LÃ‰CHARGEMENT" : "DOWNLOAD CENTER"}
+            {isFrench ? "CENTRE DE TÉLÉCHARGEMENT" : "DOWNLOAD CENTER"}
           </div>
 
           <h1>
             {isFrench ? (
               <>
-                PRÃŠT POUR
+                PRÊT POUR
                 <br />
                 <span className="gradient-text">LA SUITE ?</span>
               </>
@@ -111,18 +111,18 @@ function DownloadPage() {
 
           <p className="hero-description">
             {isFrench
-              ? "Retrouve ici les informations officielles concernant le tÃ©lÃ©chargement et les futures versions de NEXORA."
+              ? "Retrouve ici les informations officielles concernant le téléchargement et les futures versions de NEXORA."
               : "Find official information about downloading NEXORA and its upcoming releases here."}
           </p>
 
           <div className="hero-actions">
             <a href="#release" className="button-primary">
-              {isFrench ? "Ã‰tat du projet" : "Project Status"}
+              {isFrench ? "État du projet" : "Project Status"}
               <ArrowRight size={18} />
             </a>
 
             <Link to="/features" className="button-secondary">
-              {isFrench ? "FonctionnalitÃ©s" : "Features"}
+              {isFrench ? "Fonctionnalités" : "Features"}
               <ArrowRight size={17} />
             </Link>
           </div>
@@ -140,7 +140,7 @@ function DownloadPage() {
 
             <span className="development-status">
               <span className="status-dot"></span>
-              {isFrench ? "EN DÃ‰VELOPPEMENT" : "IN DEVELOPMENT"}
+              {isFrench ? "EN DÉVELOPPEMENT" : "IN DEVELOPMENT"}
             </span>
           </div>
 
@@ -152,19 +152,19 @@ function DownloadPage() {
 
             <h2>
               {isFrench
-                ? "Le tÃ©lÃ©chargement arrive bientÃ´t."
+                ? "Le téléchargement arrive bientôt."
                 : "Downloads are coming soon."}
             </h2>
 
             <p>
               {isFrench
-                ? "Le logiciel n'est pas encore disponible. Nous prÃ©parons actuellement les prochaines Ã©tapes de son dÃ©veloppement."
+                ? "Le logiciel n'est pas encore disponible. Nous préparons actuellement les prochaines étapes de son développement."
                 : "The software is not available yet. We are currently preparing the next stages of development."}
             </p>
 
             <button className="button-primary download-disabled" disabled>
               <Download size={18} />
-              {isFrench ? "BientÃ´t disponible" : "Coming Soon"}
+              {isFrench ? "Bientôt disponible" : "Coming Soon"}
             </button>
 
             <span className="download-version">
@@ -187,13 +187,13 @@ function DownloadPage() {
 
           <h2>
             {isFrench
-              ? "PrÃ©pare ton environnement."
+              ? "Prépare ton environnement."
               : "Prepare your setup."}
           </h2>
 
           <p>
             {isFrench
-              ? "Les informations dÃ©finitives seront communiquÃ©es avant la sortie."
+              ? "Les informations définitives seront communiquées avant la sortie."
               : "Final technical information will be shared before release."}
           </p>
         </div>
@@ -222,7 +222,7 @@ function DownloadPage() {
         <div className="features-heading">
           <div className="section-tag">
             <Clock size={16} />
-            {isFrench ? "LES PROCHAINES Ã‰TAPES" : "WHAT'S COMING NEXT"}
+            {isFrench ? "LES PROCHAINES ÉTAPES" : "WHAT'S COMING NEXT"}
           </div>
 
           <h2>
@@ -233,13 +233,13 @@ function DownloadPage() {
 
           <p>
             {isFrench
-              ? "Les grandes Ã©tapes prÃ©vues pour prÃ©parer la premiÃ¨re version."
+              ? "Les grandes étapes prévues pour préparer la première version."
               : "The main stages planned for the first release."}
           </p>
         </div>
 
         <div className="roadmap-list">
-          {updates.map((item, index) => (
+          {updates.map((item) => (
             <div className="roadmap-item" key={item.number}>
               <div className="roadmap-number">{item.number}</div>
 
@@ -249,9 +249,7 @@ function DownloadPage() {
               </div>
 
               <span className="roadmap-status">
-                {index === 0
-                  ? isFrench ? "EN COURS" : "IN PROGRESS"
-                  : isFrench ? "Ã€ VENIR" : "UPCOMING"}
+                {isFrench ? "À VENIR" : "UPCOMING"}
               </span>
             </div>
           ))}
@@ -263,18 +261,18 @@ function DownloadPage() {
       <section className="home-intro">
         <div className="section-tag">
           <ShieldCheck size={16} />
-          {isFrench ? "TÃ‰LÃ‰CHARGEMENT OFFICIEL" : "OFFICIAL DOWNLOAD"}
+          {isFrench ? "TÉLÉCHARGEMENT OFFICIEL" : "OFFICIAL DOWNLOAD"}
         </div>
 
         <h2>
           {isFrench
-            ? "La sÃ©curitÃ© avant tout."
+            ? "La sécurité avant tout."
             : "Security comes first."}
         </h2>
 
         <p>
           {isFrench
-            ? "Lorsque NEXORA sera disponible, les fichiers seront proposÃ©s depuis une source officielle afin de limiter les risques liÃ©s aux tÃ©lÃ©chargements non vÃ©rifiÃ©s."
+            ? "Lorsque NEXORA sera disponible, les fichiers seront proposés depuis une source officielle afin de limiter les risques liés aux téléchargements non vérifiés."
             : "When NEXORA becomes available, files will be provided through an official source to reduce the risks associated with unverified downloads."}
         </p>
       </section>
@@ -291,18 +289,18 @@ function DownloadPage() {
 
         <h2>
           {isFrench
-            ? "DÃ©couvre l'univers NEXORA."
+            ? "Découvre l'univers NEXORA."
             : "Explore the world of NEXORA."}
         </h2>
 
         <p>
           {isFrench
-            ? "DÃ©couvre les idÃ©es et les fonctionnalitÃ©s qui donnent vie au projet."
+            ? "Découvre les idées et les fonctionnalités qui donnent vie au projet."
             : "Explore the ideas and features behind the project."}
         </p>
 
         <Link to="/about" className="button-primary">
-          {isFrench ? "Ã€ propos de NEXORA" : "About NEXORA"}
+          {isFrench ? "À propos de NEXORA" : "About NEXORA"}
           <ArrowRight size={18} />
         </Link>
       </section>

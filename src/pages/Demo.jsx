@@ -22,21 +22,21 @@ function Demo() {
       icon: <Monitor size={23} />,
       title: isFrench ? "Une interface moderne" : "A Modern Interface",
       description: isFrench
-        ? "Une expÃƒÂ©rience visuelle pensÃƒÂ©e pour ÃƒÂªtre claire et agrÃƒÂ©able."
+        ? "Une expérience visuelle pensée pour être claire et agréable."
         : "A visual experience designed to feel clean and intuitive."
     },
     {
       icon: <Layers size={23} />,
-      title: isFrench ? "Un univers connectÃƒÂ©" : "A Connected Universe",
+      title: isFrench ? "Un univers connecté" : "A Connected Universe",
       description: isFrench
-        ? "Les diffÃƒÂ©rentes facettes du gaming rÃƒÂ©unies dans un mÃƒÂªme projet."
+        ? "Les différentes facettes du gaming réunies dans un même projet."
         : "Different aspects of gaming brought together in one project."
     },
     {
       icon: <Zap size={23} />,
       title: isFrench ? "Une vision ambitieuse" : "An Ambitious Vision",
       description: isFrench
-        ? "Un projet qui ÃƒÂ©voluera progressivement avec de nouvelles idÃƒÂ©es."
+        ? "Un projet qui évoluera progressivement avec de nouvelles idées."
         : "A project that will evolve over time with new ideas."
     }
   ];
@@ -50,15 +50,15 @@ function Demo() {
         <div className="hero-content">
           <div className="eyebrow">
             <span className="status-dot"></span>
-            {isFrench ? "PRÃƒâ€°SENTATION NEXORA" : "NEXORA PRESENTATION"}
+            {isFrench ? "PRÉSENTATION NEXORA" : "NEXORA PRESENTATION"}
           </div>
 
           <h1>
             {isFrench ? (
               <>
-                DÃƒâ€°COUVRE
+                DÉCOUVRE
                 <br />
-                <span className="gradient-text">L'EXPÃƒâ€°RIENCE.</span>
+                <span className="gradient-text">L'EXPÉRIENCE.</span>
               </>
             ) : (
               <>
@@ -71,18 +71,18 @@ function Demo() {
 
           <p className="hero-description">
             {isFrench
-              ? "DÃƒÂ©couvre l'univers de NEXORA, sa vision et les possibilitÃƒÂ©s que le projet souhaite apporter aux joueurs."
+              ? "Découvre l'univers de NEXORA, sa vision et les possibilités que le projet souhaite apporter aux joueurs."
               : "Discover the world of NEXORA, its vision and the possibilities it aims to bring to gamers."}
           </p>
 
           <div className="hero-actions">
             <a href="#presentation" className="button-primary">
-              {isFrench ? "Voir la prÃƒÂ©sentation" : "View Presentation"}
+              {isFrench ? "Voir la présentation" : "View Presentation"}
               <Play size={17} />
             </a>
 
             <Link to="/features" className="button-secondary">
-              {isFrench ? "Les fonctionnalitÃƒÂ©s" : "Features"}
+              {isFrench ? "Les fonctionnalités" : "Features"}
               <ArrowRight size={17} />
             </Link>
           </div>
@@ -95,18 +95,18 @@ function Demo() {
         <div className="demo-content">
           <div className="section-tag">
             <Eye size={16} />
-            {isFrench ? "APERÃƒâ€¡U DU PROJET" : "PROJECT OVERVIEW"}
+            {isFrench ? "APERÇU DU PROJET" : "PROJECT OVERVIEW"}
           </div>
 
           <h2>
             {isFrench
-              ? "Un premier aperÃƒÂ§u de NEXORA."
+              ? "Un premier aperçu de NEXORA."
               : "Your first look at NEXORA."}
           </h2>
 
           <p>
             {isFrench
-              ? "La dÃƒÂ©monstration complÃƒÂ¨te sera ajoutÃƒÂ©e ici lorsque l'interface du logiciel sera prÃƒÂªte."
+              ? "La démonstration complète sera ajoutée ici lorsque l'interface du logiciel sera prête."
               : "The complete demonstration will be added here once the software interface is ready."}
           </p>
 
@@ -122,7 +122,7 @@ function Demo() {
 
               <span className="demo-caption">
                 {isFrench
-                  ? "DÃƒâ€°MONSTRATION EN PRÃƒâ€°PARATION"
+                  ? "DÉMONSTRATION EN PRÉPARATION"
                   : "DEMO IN PREPARATION"}
               </span>
             </div>
@@ -131,7 +131,7 @@ function Demo() {
           <div className="demo-status">
             <span className="status-dot"></span>
             {isFrench
-              ? "La prÃƒÂ©sentation vidÃƒÂ©o arrive prochainement."
+              ? "La présentation vidéo arrive prochainement."
               : "Video presentation coming soon."}
           </div>
         </div>
@@ -143,7 +143,7 @@ function Demo() {
         <div className="features-heading">
           <div className="section-tag">
             <Sparkles size={16} />
-            {isFrench ? "L'EXPÃƒâ€°RIENCE NEXORA" : "THE NEXORA EXPERIENCE"}
+            {isFrench ? "L'EXPÉRIENCE NEXORA" : "THE NEXORA EXPERIENCE"}
           </div>
 
           <h2>
@@ -154,7 +154,7 @@ function Demo() {
 
           <p>
             {isFrench
-              ? "Trois grandes orientations qui dÃƒÂ©finissent l'identitÃƒÂ© du projet."
+              ? "Trois grandes orientations qui définissent l'identité du projet."
               : "Three main directions that define the project's identity."}
           </p>
         </div>
@@ -181,7 +181,7 @@ function Demo() {
       <section className="home-intro">
         <div className="section-tag">
           <Gamepad2 size={16} />
-          {isFrench ? "PENSÃƒâ€° POUR LE GAMING" : "MADE FOR GAMING"}
+          {isFrench ? "PENSÉ POUR LE GAMING" : "MADE FOR GAMING"}
         </div>
 
         <h2>
@@ -192,7 +192,7 @@ function Demo() {
 
         <p>
           {isFrench
-            ? "NEXORA est encore en dÃƒÂ©veloppement. Chaque ÃƒÂ©tape permettra de construire progressivement l'expÃƒÂ©rience que nous souhaitons proposer."
+            ? "NEXORA est encore en développement. Chaque étape permettra de construire progressivement l'expérience que nous souhaitons proposer."
             : "NEXORA is still in development. Every step will help shape the experience we want to deliver."}
         </p>
       </section>
@@ -209,7 +209,7 @@ function Demo() {
 
         <h2>
           {isFrench
-            ? "DÃƒÂ©couvre les ambitions de NEXORA."
+            ? "Découvre les ambitions de NEXORA."
             : "Discover the ambitions behind NEXORA."}
         </h2>
 
@@ -220,7 +220,7 @@ function Demo() {
         </p>
 
         <Link to="/about" className="button-primary">
-          {isFrench ? "Ãƒâ‚¬ propos de NEXORA" : "About NEXORA"}
+          {isFrench ? "À propos de NEXORA" : "About NEXORA"}
           <ArrowRight size={18} />
         </Link>
       </section>

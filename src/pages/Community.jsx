@@ -28,7 +28,7 @@ function Community() {
     {
       icon: <MessageCircle size={25} />,
       number: "01",
-      title: isFrench ? "Discussions" : "Discussions",
+      title: "Discussions",
       description: isFrench
         ? "Échange avec les membres, partage tes idées et fais de nouvelles rencontres."
         : "Chat with members, share your ideas and meet new people.",
@@ -66,7 +66,7 @@ function Community() {
   const values = [
     {
       icon: <Heart size={23} />,
-      title: isFrench ? "Respect" : "Respect",
+      title: "Respect",
       description: isFrench
         ? "Une communauté accueillante où chacun peut trouver sa place."
         : "A welcoming community where everyone can feel at home."
