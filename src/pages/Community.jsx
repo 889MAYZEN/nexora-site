@@ -28,7 +28,7 @@ function Community() {
       number: "01",
       title: isFrench ? "Discussions" : "Discussions",
       description: isFrench
-        ? "Ã‰changer, partager ses idÃ©es et faire de nouvelles rencontres."
+        ? "Échanger, partager ses idées et faire de nouvelles rencontres."
         : "Share ideas, chat and meet new people."
     },
     {
@@ -36,15 +36,15 @@ function Community() {
       number: "02",
       title: isFrench ? "Gaming" : "Gaming",
       description: isFrench
-        ? "Trouver des coÃ©quipiers et partager ses jeux prÃ©fÃ©rÃ©s."
+        ? "Trouver des coéquipiers et partager ses jeux préférés."
         : "Find teammates and share your favorite games."
     },
     {
       icon: <Trophy size={23} />,
       number: "03",
-      title: isFrench ? "Ã‰vÃ©nements" : "Events",
+      title: isFrench ? "Événements" : "Events",
       description: isFrench
-        ? "Participer Ã  des activitÃ©s et des moments communautaires."
+        ? "Participer à des activités et des moments communautaires."
         : "Take part in activities and community events."
     }
   ];
@@ -54,21 +54,21 @@ function Community() {
       icon: <Heart size={20} />,
       title: isFrench ? "Bonne ambiance" : "Good Vibes",
       description: isFrench
-        ? "Un espace convivial oÃ¹ chacun peut participer."
+        ? "Un espace convivial où chacun peut participer."
         : "A friendly space where everyone can participate."
     },
     {
       icon: <ShieldCheck size={20} />,
       title: isFrench ? "Respect" : "Respect",
       description: isFrench
-        ? "Une communautÃ© basÃ©e sur l'entraide et le respect."
+        ? "Une communauté basée sur l'entraide et le respect."
         : "A community built on support and respect."
     },
     {
       icon: <Zap size={20} />,
       title: isFrench ? "Partage" : "Sharing",
       description: isFrench
-        ? "Des joueurs qui partagent leurs expÃ©riences."
+        ? "Des joueurs qui partagent leurs expériences."
         : "Players sharing their experiences."
     }
   ];
@@ -90,12 +90,12 @@ function Community() {
             <h1>
               {isFrench ? "PLUS QU'UN SERVEUR." : "MORE THAN A SERVER."}
               <br />
-              <span>{isFrench ? "UNE COMMUNAUTÃ‰." : "A COMMUNITY."}</span>
+              <span>{isFrench ? "UNE COMMUNAUTÉ." : "A COMMUNITY."}</span>
             </h1>
 
             <p>
               {isFrench
-                ? "NEXORA rassemble les joueurs autour d'un mÃªme univers : discuter, jouer, partager et crÃ©er de nouvelles connexions."
+                ? "NEXORA rassemble les joueurs autour d'un même univers : discuter, jouer, partager et créer de nouvelles connexions."
                 : "NEXORA brings players together around one universe: chat, play, share and create new connections."}
             </p>
 
@@ -115,7 +115,7 @@ function Community() {
               </a>
 
               <Link to="/about" className="nexora-pages-secondary">
-                {isFrench ? "Ã€ propos de NEXORA" : "About NEXORA"}
+                {isFrench ? "À propos de NEXORA" : "About NEXORA"}
                 <ArrowRight size={17} />
               </Link>
             </div>
@@ -154,7 +154,7 @@ function Community() {
 
         <div className="nexora-pages-scroll">
           <span />
-          {isFrench ? "DÃ‰FILER POUR EXPLORER" : "SCROLL TO EXPLORE"}
+          {isFrench ? "DÉFILER POUR EXPLORER" : "SCROLL TO EXPLORE"}
         </div>
       </section>
 
@@ -162,7 +162,7 @@ function Community() {
         <div className="nexora-pages-heading">
           <div className="nexora-pages-tag">
             <Globe size={16} />
-            {isFrench ? "UN UNIVERS Ã€ PARTAGER" : "A UNIVERSE TO SHARE"}
+            {isFrench ? "UN UNIVERS À PARTAGER" : "A UNIVERSE TO SHARE"}
           </div>
 
           <h2>
@@ -173,7 +173,7 @@ function Community() {
 
           <p>
             {isFrench
-              ? "Une communautÃ© gaming ne se limite pas aux jeux. C'est aussi un endroit pour discuter, rencontrer des personnes et partager de bons moments."
+              ? "Une communauté gaming ne se limite pas aux jeux. C'est aussi un endroit pour discuter, rencontrer des personnes et partager de bons moments."
               : "A gaming community is about more than games. It is also a place to chat, meet people and share great moments."}
           </p>
         </div>
@@ -186,12 +186,12 @@ function Community() {
             <span>{isFrench ? "BIENVENUE CHEZ NEXORA" : "WELCOME TO NEXORA"}</span>
             <h3>
               {isFrench
-                ? "Trouve ta prochaine Ã©quipe."
+                ? "Trouve ta prochaine équipe."
                 : "Find your next team."}
             </h3>
             <p>
               {isFrench
-                ? "Discute avec la communautÃ©, partage tes jeux et rencontre de nouveaux coÃ©quipiers."
+                ? "Discute avec la communauté, partage tes jeux et rencontre de nouveaux coéquipiers."
                 : "Chat with the community, share your games and meet new teammates."}
             </p>
           </div>
@@ -205,18 +205,18 @@ function Community() {
         <div className="nexora-pages-heading">
           <div className="nexora-pages-tag">
             <Gamepad2 size={16} />
-            {isFrench ? "LES ESPACES DE LA COMMUNAUTÃ‰" : "COMMUNITY SPACES"}
+            {isFrench ? "LES ESPACES DE LA COMMUNAUTÉ" : "COMMUNITY SPACES"}
           </div>
 
           <h2>
             {isFrench
-              ? <>Un univers, plusieurs faÃ§ons de <span>participer.</span></>
+              ? <>Un univers, plusieurs façons de <span>participer.</span></>
               : <>One universe, many ways to <span>participate.</span></>}
           </h2>
 
           <p>
             {isFrench
-              ? "Des espaces pour Ã©changer, jouer et vivre des expÃ©riences ensemble."
+              ? "Des espaces pour échanger, jouer et vivre des expériences ensemble."
               : "Spaces to connect, play and share experiences together."}
           </p>
         </div>
@@ -245,13 +245,13 @@ function Community() {
 
           <h2>
             {isFrench
-              ? <>Une communautÃ© fondÃ©e sur de bonnes <span>valeurs.</span></>
+              ? <>Une communauté fondée sur de bonnes <span>valeurs.</span></>
               : <>A community built on good <span>values.</span></>}
           </h2>
 
           <p>
             {isFrench
-              ? "L'objectif est de construire un environnement agrÃ©able oÃ¹ chacun peut trouver sa place."
+              ? "L'objectif est de construire un environnement agréable où chacun peut trouver sa place."
               : "The goal is to build an enjoyable environment where everyone can find their place."}
           </p>
         </div>
@@ -278,15 +278,15 @@ function Community() {
           </div>
 
           <div>
-            <span>{isFrench ? "VIVRE L'EXPÃ‰RIENCE" : "EXPERIENCE IT TOGETHER"}</span>
+            <span>{isFrench ? "VIVRE L'EXPÉRIENCE" : "EXPERIENCE IT TOGETHER"}</span>
             <h3>
               {isFrench
-                ? "Des moments Ã  partager."
+                ? "Des moments à partager."
                 : "Moments worth sharing."}
             </h3>
             <p>
               {isFrench
-                ? "L'univers NEXORA a vocation Ã  accueillir des activitÃ©s, des Ã©vÃ©nements et des moments communautaires."
+                ? "L'univers NEXORA a vocation à accueillir des activités, des événements et des moments communautaires."
                 : "The NEXORA universe aims to host activities, events and community moments."}
             </p>
           </div>
@@ -304,13 +304,13 @@ function Community() {
 
         <h2>
           {isFrench
-            ? <>La prochaine rencontre, c'est peut-Ãªtre <span>toi.</span></>
+            ? <>La prochaine rencontre, c'est peut-être <span>toi.</span></>
             : <>The next connection could be <span>you.</span></>}
         </h2>
 
         <p>
           {isFrench
-            ? "Rejoins la communautÃ© NEXORA et participe Ã  la construction de cet univers gaming."
+            ? "Rejoins la communauté NEXORA et participe à la construction de cet univers gaming."
             : "Join the NEXORA community and help build this gaming universe."}
         </p>
 
@@ -324,7 +324,7 @@ function Community() {
           rel="noreferrer"
           className="nexora-pages-primary"
         >
-          {isFrench ? "Rejoindre la communautÃ©" : "Join the Community"}
+          {isFrench ? "Rejoindre la communauté" : "Join the Community"}
           <ArrowRight size={18} />
         </a>
       </section>
