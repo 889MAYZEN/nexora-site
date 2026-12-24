@@ -1,4 +1,4 @@
-﻿
+
 import {
   Users,
   MessageCircle,
@@ -101,7 +101,7 @@ function Community() {
 
             <div className="nexora-pages-actions">
               <a
-                href="https://discord.gg/s4dWjmuK25"
+                href="https://discord.gg/bEpvFfGqhK"
                 target="_blank"
                 rel="noreferrer"
                 className="nexora-pages-primary"
@@ -311,7 +311,7 @@ function Community() {
         </p>
 
         <a
-          href="https://discord.gg/s4dWjmuK25"
+          href="https://discord.gg/bEpvFfGqhK"
           target="_blank"
           rel="noreferrer"
           className="nexora-pages-primary"
